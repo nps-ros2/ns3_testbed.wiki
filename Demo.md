@@ -56,7 +56,10 @@ Start the testbed GUI in its own command window:
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator.  Select the count and range length.  If the count is less than the number of robots you start, the extra robots will do nothing because their network devices will not be serviced.
+Start the ns-3 Wifi simulator in its own command window.  Select the count and range length, in this example 10 and 2.  If the count is less than the number of robots you start, the extra robots will do nothing because their network devices will not be serviced.
+
+    cd ~/gits/ns3_testbed/ns3_mobility/build
+    ./ns3_mobility -c 10 -l 2
 
 ## Start the Robots
 The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in its own command window:
