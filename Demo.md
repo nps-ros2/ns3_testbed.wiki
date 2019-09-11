@@ -19,7 +19,7 @@ Build the Wifi emulator program.  It will flow Wifi traffic between robot nodes 
     cd ~/gits/ns3_testbed/ns3_mobility
     mkdir build
     cd build
-    ../cmake
+    cmake ..
     make
 
 ## Build the Testbed Runner
@@ -30,7 +30,7 @@ Build the C++ program that runs the ROS2 nodes:
 
 This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy scenario file `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.
 
-## Create your Robot Scenario
+## Design your Robot Scenario
 If you want to design your own robot scenario instead of using the default of `example1.csv`, see [[Defining your Robot Scenario]].
 
 # Run
@@ -40,6 +40,11 @@ Although not required, it may be useful to start Wireshark, if just to see the r
     sudo wireshark
 
 ## Start the Testbed GUI
+Start the testbed GUI in its own command window:
+
+    cd  ~/gits/ns3_testbed/ns3_testbed_gui
+    ./tg.py
+
 The testbed GUI provides these services:
 
 * A table of received subscriptions shows network traffic and latency in real-time, updated once per second.  Internally, this works as follows:
@@ -47,11 +52,6 @@ The testbed GUI provides these services:
   * Latency is calculated for all received data by subtracting receipt time from transmit time.
   * When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
 * A row of ten odometry latency values is printed to stdout in sorted order, once per second.
-
-Start the testbed GUI in its own command window:
-
-    cd  ~/gits/ns3_testbed/ns3_testbed_gui
-    ./tg.py
 
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.
 
