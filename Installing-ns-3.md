@@ -16,12 +16,12 @@ We use the ns-3 Network Simulator to simulate Wifi communication between network
 
       cp -r ~/repos/ns-3-allinone ~/repos/ns-3-custom
 
-* Customize our new ns-3 copy.  Change code to warn instead of fail when ns-3 cannot keep up:
+* Customize our new ns-3 copy.  Change code to warn instead of fail when ns-3 cannot keep up by replacing two files with files in the repository that have been modified to do this:
 
       cp ~/gits/ns3_testbed/ns3_mobility/ns_3_29_warn_mode/realtime-simulator-impl.cc ~/repos/ns-3-custom/ns-3.29/src/core/model
       cp ~/gits/ns3_testbed/ns3_mobility/ns_3_29_warn_mode/realtime-simulator-impl.h ~/repos/ns-3-custom/ns-3.29/src/core/model
 
-* Now configure and build ns-3 using the ns-3 `waf build tool:
+* Now configure and build the custom ns-3 using the ns-3 `waf` build tool:
 
       cd ~/repos/ns-3-custom/ns-3.29
       ./waf configure --enable-sudo
