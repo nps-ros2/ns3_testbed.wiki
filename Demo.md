@@ -5,7 +5,7 @@ This demo shows setup and operations for performing network analysis using the N
 ## Install the ROS2 Environment
 Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
 ## Install ns-3
-Download, customize, and build the ns-3 network simulator customized to indicate when ns-3 cannot keep up, see [[Installing ns-3]].
+Download, customize, and build the ns-3 network simulator customized to indicate when ns-3 cannot keep up, see [[Installing Custom ns-3]].
 ## Make ns-3 visible
 Set library and path variables so your environment can find ns-3.  Put this in your `~/.bashrc` file:
 
