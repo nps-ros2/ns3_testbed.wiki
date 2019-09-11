@@ -28,7 +28,7 @@ Build the C++ program that runs the ROS2 nodes:
     cd ~/gits/ns3_testbed/cpp_testbed_runner
     colcon build
 
-This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.  You may want to copy `example1.csv` to another file and modify it to evaluate the performance of your own robot scenario.
+This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy scenario file `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.
 
 ## Create your Robot Scenario
 If you want to design your own robot scenario instead of using the default of `example1.csv`, see [[Defining your Robot Scenario]].
