@@ -9,12 +9,13 @@ This repository provides a testbed simulation infrastructure for examining ROS2 
 Example available at [[Demo]].
 
 # Download
+For consistency with documentation, we suggest cloning under `~/gits`:
 
-* Download Zip: From https://github.com/nps-ros2/ns3_testbed Press the `Clone or download` button.
-* Clone:
+    mkdir ~/gits
+    cd gits
+    git clone https://github.com/nps-ros2/ns3_testbed.git
 
-      git clone https://github.com/nps-ros2/ns3_testbed.git
+Developers with RSA key installed may prefer this:
 
-* Clone for developers with RSA:
+    git clone git@github.com:nps-ros2/ns3_testbed.git
 
-      git clone git@github.com:nps-ros2/ns3_testbed.git
