@@ -56,7 +56,7 @@ Start the testbed GUI in its own command window:
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from Root since Root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in its own command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in its own command window:
 
     sudo /bin/bash
     cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner/build/cpp_testbed_runner
