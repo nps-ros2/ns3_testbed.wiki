@@ -65,5 +65,5 @@ Start the ns-3 Wifi simulator in its own command window.  Select the count and r
 The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in its own command window:
 
     sudo /bin/bash
-    cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner/build/cpp_testbed_runner
+    cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
     ./testbed_runner -p -n -c 10
