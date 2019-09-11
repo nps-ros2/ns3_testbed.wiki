@@ -1,4 +1,4 @@
-# Install ns-3
+# Install Custom ns-3
 We use the ns-3 Network Simulator to simulate Wifi communication between network namespaces.  Your robots will run within these network namespaces.
 
 * Download ns-3.29 into `~/repos` using Mercurial (hg):
