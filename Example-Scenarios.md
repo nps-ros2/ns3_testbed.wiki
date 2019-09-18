@@ -24,7 +24,7 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
 * Start ns-3 to support two robots:
 
       cd ~/gits/ns3_testbed/ns3_mobility/build
-      ./ns3_mobility -c 10 -l 2
+      ./ns3_mobility -c 2 -l 2
 
 * Start the two robots given the `scenario1.csv` scenario:
 
@@ -38,7 +38,7 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
 Create the plot from the generated `scenario1_data.csv` file:
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py -i ../ns3_testbed_gui/scenario1_data.csv -m 3 -w "Scenario 1"
+    ./plot_latency.py -i ../ns3_testbed_gui/scenario1_data.csv -m 3 -w "Large Dataset"
 
 Here is the output:
 
@@ -52,7 +52,8 @@ In looking at this, we make some observations:
 * There is periodicity, possibly caused by active background processes running in the background at scheduled intervals.
 
 # One Robot Talking to Four
-Scenario file:
+## Setup
+Scenario file `scenario2.csv`:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
@@ -62,3 +63,19 @@ Scenario file:
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-5,odometry,keep_last,0,reliable,volatile,,
 
+# Run
+
+* Start the Testbed GUI using `./tg.py -o scenario2_data.csv`
+* Start ns-3 to support five robots with 2-meter mobility using `./ns3_mobility -c 10 -l 2`
+* Start the five robots using `./testbed_runner -c 5 -i scenario2.csv -n -p`
+* Allow the simulation to run, then stop the started programs.
+
+# Anlysis
+
+* Create the plot using `./plot_latency.py -i ../ns3_testbed_gui/scenario1_data.csv -m 70 -w "Zhaolin's Setup"`.
+
+Here is the output:
+
+https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/zhaolin_10hz.csv.pdf
+
+In looking at this we see about 1 ms latency for R2, about 12 ms for R3, 23 ms for R4, and 35 ms for R5.  We see consistent latency for R2 with 10 to 20 ms variance for R3, R4, and R5.
