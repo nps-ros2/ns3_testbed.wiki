@@ -57,7 +57,7 @@ The testbed GUI captures information about all messages sent between robots.  Th
 The testbed GUI presents this information two ways:
 
 * In a table, refreshed once per second.
-* In output file `_output_file` in CSV format.
+* In output file `_output_file` in CSV format.  Use py_plot/plot_latency.py to plot latency results.
 
 Internally, the testbed GUI works as follows:
 
