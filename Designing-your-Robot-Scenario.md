@@ -1,8 +1,8 @@
 Define the communication flows for your robot scenario using a spreadsheet, then export it to CSV format so that your robots can access it when they start up.
 
-This spreadsheet defines *publications* and *subscriptions* for various nodes along with their transmission rate, size, and QoS settings.
+The spreadsheet defines *publications* and *subscriptions* for various nodes along with their transmission rate, size, and QoS settings.
 
-Here is the spreadsheet used in the demo shown as an exported CSV file:
+Here is the `demo1.csv` file exported from the demo spreadsheet:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
