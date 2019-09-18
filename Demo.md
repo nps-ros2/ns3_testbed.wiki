@@ -31,7 +31,7 @@ Build the C++ program that runs the ROS2 nodes:
 This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy scenario file `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.
 
 ## Design your Robot Scenario
-If you want to design your own robot scenario instead of using the default of `example1.csv`, see [[Defining your Robot Scenario]].
+If you want to design your own robot scenario instead of using the default of `example1.csv`, see [[Designing your Robot Scenario]].
 
 # Run
 ## Start Wireshark
@@ -56,7 +56,9 @@ The testbed GUI provides these services:
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the count and range length, in this example 10 and 2.  If the count is less than the number of robots you start, the extra robots will do nothing because their network devices will not be serviced.
+Start the ns-3 Wifi simulator in its own command window.  Select the count and range length, in this example 10 and 2.  Start only the number of robots you need.  
+
+If the count is less than the number of robots you start, the extra robots will do nothing because their network devices will not be serviced.
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
     ./ns3_mobility -c 10 -l 2
