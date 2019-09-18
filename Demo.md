@@ -45,26 +45,36 @@ Start the testbed GUI in its own command window:
     cd  ~/gits/ns3_testbed/ns3_testbed_gui
     ./tg.py
 
-The testbed GUI provides these services:
+The testbed GUI captures information about all messages sent between robots.  This information consists of:
 
-* A table of received subscriptions shows network traffic and latency in real-time, updated once per second.  Internally, this works as follows:
-  * All transmitted data is timestamped before it is sent.
-  * Latency is calculated for all received data by subtracting receipt time from transmit time.
-  * When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
-* A row of ten odometry latency values is printed to stdout in sorted order, once per second.
+* Source to destination flow.
+* Subscription name.
+* Payload size.
+* Transmission nunber.
+* Epoc time of the transmission, in nanoseconds.
+* Latency between transmission from source to destination, in milliseconds.
 
-It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.
+The testbed GUI presents this information two ways:
+
+* In a table, refreshed once per second.
+* In output file `_output_file` in CSV format.
+
+Internally, the testbed GUI works as follows:
+
+* All transmitted data is timestamped before it is sent.
+* Latency is calculated for all received data by subtracting receipt time from transmit time.
+* When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
+
+It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows `_output_file` to capture all packets.
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the count and range length, in this example 10 and 2.  Start only the number of robots you need.  
-
-If the count is less than the number of robots you start, the extra robots will do nothing because their network devices will not be serviced.
+Start the ns-3 Wifi simulator in its own command window.  Select the robot count and range length.  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.  This example starts 10 robots with a range of 2 meters.
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
     ./ns3_mobility -c 10 -l 2
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in its own command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in a separate command window:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
