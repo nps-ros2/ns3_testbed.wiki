@@ -50,3 +50,15 @@ In looking at this, we make some observations:
 * There appear to be three popular latency values: 0.7 ms, 0.9 ms, 1.1 ms.
 * There is jitter.
 * There is periodicity, possibly caused by active background processes running in the background at scheduled intervals.
+
+# One Robot Talking to Four
+Scenario file:
+
+    Publish,,,,,,,
+    Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
+    R1,odometry,10,500,keep_last,0,reliable,volatile
+    ,,,,,,,
+    Subscribe,,,,,,,
+    Node,Subscription,History,Depth,Reliability,Durability,,
+    R2-5,odometry,keep_last,0,reliable,volatile,,
+
