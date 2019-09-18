@@ -51,7 +51,7 @@ In looking at this, we make some observations:
 * There is jitter.
 * There is periodicity, possibly caused by active background processes running in the background at scheduled intervals.
 
-# One Robot Talking to Four
+# One Robot Talking to Four Robots
 ## Setup
 Scenario file `scenario2.csv`:
 
