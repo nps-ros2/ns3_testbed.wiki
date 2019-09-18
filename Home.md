@@ -6,7 +6,7 @@ This repository provides a testbed simulation infrastructure for examining ROS2 
 1) Define Wifi attributes such as the Wifi protocol, the robot mobility range, and antenna strength.
 1) Run your scenario on the testbed, observing latency or loss rates of your network flows.
 
-See [[Setup]] and [[Example Scenarios]] for usage and examples.
+See [[Workflow]] and [[Example Scenarios]] for usage and examples.
 
 # Download
 For consistency with documentation, we suggest cloning under `~/gits`:
