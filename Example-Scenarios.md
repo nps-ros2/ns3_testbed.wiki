@@ -72,7 +72,7 @@ Scenario file `scenario2.csv`:
 
 # Anlysis
 
-* Create the plot using `./plot_latency.py -i ../ns3_testbed_gui/scenario1_data.csv -m 70 -w "Zhaolin's Setup"`.
+* Create the plot using `./plot_latency.py -i ../ns3_testbed_gui/scenario2_data.csv -m 70 -w "Zhaolin's Setup"`.
 
 Here is the output:
 
