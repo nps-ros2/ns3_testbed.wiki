@@ -42,7 +42,7 @@ Create the plot from the generated `scenario1_data.csv` file:
 
 Here is the output:
 
-![Plot for large dataset](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/large_dataset.csv.pdf)
+https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/large_dataset.csv.pdf
 
 In looking at this, we make some observations:
 
