@@ -63,14 +63,14 @@ Scenario file `scenario2.csv`:
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-5,odometry,keep_last,0,reliable,volatile,,
 
-# Run
+## Run
 
 * Start the Testbed GUI using `./tg.py -o scenario2_data.csv`
-* Start ns-3 to support five robots with 2-meter mobility using `./ns3_mobility -c 10 -l 2`
+* Start ns-3 to support five robots with 2-meter mobility using `./ns3_mobility -c 5 -l 2`
 * Start the five robots using `./testbed_runner -c 5 -i scenario2.csv -n -p`
 * Allow the simulation to run, then stop the started programs.
 
-# Anlysis
+## Anlysis
 
 * Create the plot using `./plot_latency.py -i ../ns3_testbed_gui/scenario2_data.csv -m 70 -w "Zhaolin's Setup"`.
 
@@ -79,3 +79,27 @@ Here is the output:
 https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/zhaolin_10hz.csv.pdf
 
 In looking at this we see about 1 ms latency for R2, about 12 ms for R3, 23 ms for R4, and 35 ms for R5.  We see consistent latency for R2 with 10 to 20 ms variance for R3, R4, and R5.
+
+# Four Robots Talking to One Robot
+Here is the setup:
+
+    Publish,,,,,,,
+    Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
+    R2-5,odometry,10,500,keep_last,0,reliable,volatile
+    ,,,,,,,
+    Subscribe,,,,,,,
+    Node,Subscription,History,Depth,Reliability,Durability,,
+    R1,odometry,keep_last,0,reliable,volatile,,
+
+## Synchronized
+Transmission is synchronized, so all robots attempt to transmit at 10 Hz at the same time.
+
+After gathering data and then running `./plot_latency.py -i ../doc/plots/4_out_1_in.csv -m 15 "4 out 1 in simultaneous" -w` we get this plot:
+
+https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in.csv.pdf
+
+## Staggered
+With four robots transmitting at 10 Hz but staggered by 88 ms, after gathering data and then running `./plot_latency.py -i ../doc/plots/4_out_1_in_staggered.csv -m 4 "4 out 1 in staggered"`, we get this:
+
+https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_staggered.csv.pdf
+
