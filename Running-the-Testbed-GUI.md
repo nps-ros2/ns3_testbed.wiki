@@ -1,0 +1,47 @@
+The Testbed GUI captures information about packet flow between robots and 1) displays this information in a real-time table and 2) saves it to a file so a latency plot may be created.
+
+# Running the Testbed GUI
+Start the testbed GUI in its own command window:
+
+    cd  ~/gits/ns3_testbed/ns3_testbed_gui
+    ./tg.py [-o <output file>]
+
+The optional output file defaults to `_output_file`.
+
+Stop the testbed GUI by closing the GUI and then pressing `Ctrl-C` in the window it was launched from.
+
+# Creating the latency plot
+
+
+# Details
+The testbed GUI captures information about all messages sent between robots.  This information consists of:
+
+* Source and destination robots participating in the flow.
+* Subscription name.
+* Payload size.
+* Transmission nunber.
+* Epoc time of the transmission, in nanoseconds.
+* Latency between transmission from source to destination, in milliseconds.
+
+The testbed GUI presents this information two ways:
+
+* In a table, refreshed once per second.
+* In output file `_output_file` in CSV format.  Use py_plot/plot_latency.py to plot latency results.
+
+Internally, the testbed GUI works as follows:
+
+* All transmitted data is timestamped before it is sent.
+* Latency is calculated for all received data by subtracting receipt time from transmit time.
+* When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
+
+It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows the output file to capture all packets.
+
+Start the testbed GUI in its own command window:
+
+    cd  ~/gits/ns3_testbed/ns3_testbed_gui -o <outfile>
+    ./tg.py
+
+Optional output file <outfile> defaults to `_output_file`.
+
+Stop the testbed GUI by closing the GUI and then pressing `Ctrl-C` in the window it was launched from.
+
