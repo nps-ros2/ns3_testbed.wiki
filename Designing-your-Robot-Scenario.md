@@ -31,9 +31,9 @@ where:
 
   Specifically:
 
-    * `History` controls history depth.  Use `keep_all` or `keep_last`.  For `keep_last`, use `Depth`.
-    * `Depth` defines history depth when `keep_last` is active.
-    * `Reliability` regulates reliability of data received.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
+    * `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
+    * `Depth` defines history depth when `History` mode is `keep_last`.
+    * `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
     * `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
   On the ROS2 side, QoS parameters are set on a per-topic basis for publishers and subscribers, see rclcpp Node API interfaces `create_publisher` and `create_subscription` at http://docs.ros2.org/beta3/api/rclcpp/classrclcpp_1_1node_1_1Node.html.  The ROS2 QoS profile structure is defined at http://docs.ros2.org/latest/api/rmw/structrmw__qos__profile__t.html.  A ROS2 QoS discussion is here: https://design.ros2.org/articles/qos.html.
