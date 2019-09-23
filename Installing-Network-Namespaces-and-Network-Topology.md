@@ -16,8 +16,7 @@ Here is a simplified drawing of four network namespaces and their associated por
 
 ![nns with 4 Wifi](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple4.png)
 
-As is, these ports are not connected to anything.  In the demos we connect these ports together in a simulated Wifi configuration using the ns-3 Network Simulator, see [[ROS2 ns3 Gazebo Demo Part 1]].
-
+As is, these ports are not connected to anything.  The ns-3 Wifi program connects these ports based on your Wifi configuration.
 
 # Technical Details
 ## nns and Network Setup
