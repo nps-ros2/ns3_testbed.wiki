@@ -12,6 +12,8 @@ Stop the testbed GUI by closing the GUI window and then pressing `Ctrl-C` in the
 
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows the output file to capture all packets.
 
+When working smoothly, latency variance in the GUI table will stabilize and the message index will increment at a consistent rate.  Also, the ns-3 program will not say "Hard real-time limit exceeded".
+
 # Creating the latency plot
 Create the latency plot by running `plot_latency.py`, specifying the input file, maximum latency, and whether to write the plot to a .pdf file:
 
