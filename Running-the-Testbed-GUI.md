@@ -8,7 +8,7 @@ Start the testbed GUI in its own command window:
 
 The optional output file defaults to `_output_file`.
 
-Stop the testbed GUI by closing the GUI and then pressing `Ctrl-C` in the window it was launched from.
+Stop the testbed GUI by closing the GUI window and then pressing `Ctrl-C` in the window it was launched from.
 
 It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows the output file to capture all packets.
 
