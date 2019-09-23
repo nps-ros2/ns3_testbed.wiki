@@ -54,11 +54,11 @@ Start the ns-3 Wifi simulator in its own command window.  Select the robot count
     ./ns3_mobility [-c <count>] [-l <length>]
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`[-p]`) and to use network namespaces (`[-n]`) and select your robot count (`[-c <count>`]).  Do this in a separate command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`[-p]`) and to use network namespaces (`[-n]`).  Select your robot count (`[-c <count>]`).  Select the CSV input file (`[-i <input setup file>]`.  If desired, stagger the start time of your robots (`[-s]`).  Do this in a separate command window:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner [-p] [-n] [-c <count>]
+    ./testbed_runner [-p] [-n] [-c <count>] [-i <input setup CSV file>] [-s]
 
 ## Plot Results
 You may graph the latency from data captured in the output file by the Testbed GUI.  Run the `plot_latency.py` program, specifying the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w]`), and the name of the graph (`<dataset name>`):
