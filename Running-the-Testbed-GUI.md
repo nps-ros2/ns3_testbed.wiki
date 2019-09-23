@@ -10,6 +10,8 @@ The optional output file defaults to `_output_file`.
 
 Stop the testbed GUI by closing the GUI and then pressing `Ctrl-C` in the window it was launched from.
 
+It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows the output file to capture all packets.
+
 # Creating the latency plot
 
 
@@ -33,15 +35,3 @@ Internally, the testbed GUI works as follows:
 * All transmitted data is timestamped before it is sent.
 * Latency is calculated for all received data by subtracting receipt time from transmit time.
 * When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
-
-It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows the output file to capture all packets.
-
-Start the testbed GUI in its own command window:
-
-    cd  ~/gits/ns3_testbed/ns3_testbed_gui -o <outfile>
-    ./tg.py
-
-Optional output file <outfile> defaults to `_output_file`.
-
-Stop the testbed GUI by closing the GUI and then pressing `Ctrl-C` in the window it was launched from.
-
