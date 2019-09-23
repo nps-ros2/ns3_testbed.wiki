@@ -48,7 +48,7 @@ Start the testbed GUI in its own command window, see [[Running the Testbed GUI]]
     ./tg.py
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the robot count and range length.  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.  This example starts 10 robots with a range of 2 meters.
+Start the ns-3 Wifi simulator in its own command window.  Select the robot count and range length.  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.  This example starts 10 robots that move within a range of 2 meters.
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
     ./ns3_mobility -c 10 -l 2
