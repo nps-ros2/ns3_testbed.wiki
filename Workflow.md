@@ -49,7 +49,7 @@ Start the testbed GUI in its own command window:
 
 The testbed GUI captures information about all messages sent between robots.  This information consists of:
 
-* Source to destination flow.
+* Source and destination robots participating in the flow.
 * Subscription name.
 * Payload size.
 * Transmission nunber.
