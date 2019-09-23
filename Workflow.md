@@ -48,13 +48,13 @@ Start the testbed GUI in its own command window, selecting the filename to outpu
     ./tg.py [-o <output file>]
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
+Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`[-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
     ./ns3_mobility [-c <count>] [-l <length>]
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`-p`) and to use network namespaces (`-n`) and select your robot count (`-c <count>`).  Do this in a separate command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`[-p]`) and to use network namespaces (`[-n]`) and select your robot count (`[-c <count>`]).  Do this in a separate command window:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
