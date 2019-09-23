@@ -16,7 +16,7 @@ It is good to have the testbed GUI running before running the robots because the
 Create the latency plot by running `plot_latency.py`, specifying the input file, maximum latency, and whether to write the plot to a .pdf file:
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py -i <input file> [-m <max latency>] [-w]
+    ./plot_latency.py [-i <input file>] [-m <max latency>] [-w]
 
 # Details
 The testbed GUI captures information about all messages sent between robots.  This information consists of:
