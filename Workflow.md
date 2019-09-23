@@ -42,20 +42,26 @@ Although not required, it may be useful to start Wireshark, if just to see the r
     sudo wireshark
 
 ## Start the Testbed GUI
-Start the testbed GUI in its own command window, see [[Running the Testbed GUI]]:
+Start the testbed GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed GUI]]:
 
     cd  ~/gits/ns3_testbed/ns3_testbed_gui
-    ./tg.py
+    ./tg.py [-o <output file>]
 
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the robot count and range length.  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.  This example starts 10 robots that move within a range of 2 meters.
+Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
-    ./ns3_mobility -c 10 -l 2
+    ./ns3_mobility [-c <count>] [-l <length>]
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes and network namespaces and select your robot count.  Do this in a separate command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`-p`) and to use network namespaces (`-n`) and select your robot count (`-c <count>`).  Do this in a separate command window:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner -p -n -c 10
+    ./testbed_runner [-p] [-n] [-c <count>]
+
+## Plot Results
+You may graph the latency from data captured in the output file by the Testbed GUI.  Run the `plot_latency.py` program, specifying the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w]`), and the name of the graph (`<dataset name>`):
+
+    cd ~/gits/ns3_testbed/py_plot
+    ./plot_latency.py [-i <input file>] [-m <max latency>] [-w] <dataset name>
