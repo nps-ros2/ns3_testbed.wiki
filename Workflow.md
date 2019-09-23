@@ -42,32 +42,10 @@ Although not required, it may be useful to start Wireshark, if just to see the r
     sudo wireshark
 
 ## Start the Testbed GUI
-Start the testbed GUI in its own command window:
+Start the testbed GUI in its own command window, see [[Running the Testbed GUI]:
 
     cd  ~/gits/ns3_testbed/ns3_testbed_gui
     ./tg.py
-
-The testbed GUI captures information about all messages sent between robots.  This information consists of:
-
-* Source and destination robots participating in the flow.
-* Subscription name.
-* Payload size.
-* Transmission nunber.
-* Epoc time of the transmission, in nanoseconds.
-* Latency between transmission from source to destination, in milliseconds.
-
-The testbed GUI presents this information two ways:
-
-* In a table, refreshed once per second.
-* In output file `_output_file` in CSV format.  Use py_plot/plot_latency.py to plot latency results.
-
-Internally, the testbed GUI works as follows:
-
-* All transmitted data is timestamped before it is sent.
-* Latency is calculated for all received data by subtracting receipt time from transmit time.
-* When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
-
-It is good to have the testbed GUI running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up.  Also, this allows `_output_file` to capture all packets.
 
 ## Start the ns-3 Wifi Simulator Program
 Start the ns-3 Wifi simulator in its own command window.  Select the robot count and range length.  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.  This example starts 10 robots with a range of 2 meters.
