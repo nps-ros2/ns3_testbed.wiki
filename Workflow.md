@@ -42,7 +42,7 @@ Although not required, it may be useful to start Wireshark, if just to see the r
     sudo wireshark
 
 ## Start the Testbed GUI
-Start the testbed GUI in its own command window, see [[Running the Testbed GUI]:
+Start the testbed GUI in its own command window, see [[Running the Testbed GUI]]:
 
     cd  ~/gits/ns3_testbed/ns3_testbed_gui
     ./tg.py
