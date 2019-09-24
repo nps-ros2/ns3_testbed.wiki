@@ -27,3 +27,9 @@ This sets the following:
 * Data mode to `OfdmRate54Mbps`.
 * Physical layer implementation to `YansWifi` with default power values.
 * Network mode to `AdhocWifiMac`.
+
+# `ns3_csma`
+This program uses default CSMA (wired) settings.
+
+# Creating Other ns-3 Programs
+To create other ns-3 programs: update `CMakeLists.txt`, run `cmake`, run `make`.
