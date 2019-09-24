@@ -1,3 +1,4 @@
+ns-3 network simulator programs exist in the `~/gits/ns3_testbed/ns3_programs` directory.  More may readily be added.
 # `ns3_mobility`
 The `ns3_mobility` program models a Wifi ad hoc network where the first node is stationary and the remaining nodes move using the random walk mobility model: https://www.nsnam.org/docs/models/html/wifi.html.  Also see wifi-module-doc-5.pdf.
 
