@@ -113,8 +113,8 @@ We run `ns3_csma` instead of `ns3_mobility` to connect robots with CSMA (wired) 
 
 4 out 1 in CSMA staggered: https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_csma_staggered.csv.pdf.
 
-## CSMA Swarm of 100
-Increase network namespaces and network devices:
+## CSMA Swarm of 25
 
-    cd ~/gits/ns3_gazebo/scripts
-    sudo ./nns_setup.py setup -c 100
+25 out 1 in CSMA simultaneous: https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/25_out_1_in_csma.csv.pdf
+
+25 out 1 in CSMA staggered: https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/25_out_1_in_csma_staggered.csv.pdf
