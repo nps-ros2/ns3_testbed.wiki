@@ -16,9 +16,9 @@ Set library and path variables so your environment can find ns-3.  Put this in y
     export PATH=$HOME/repos/ns-3-custom/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-custom/ns-3.29/build/src/tap-bridge:$PATH
 
 ## Build the ns-3 Wifi Emulator program
-Build the Wifi emulator program.  It will flow Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
+Build the Wifi emulator program.  It will flow Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.  Wifi is highly configurable, see [[Configuring the Wifi Module]].  For a default build:
 
-    cd ~/gits/ns3_testbed/ns3_mobility
+    cd ~/gits/ns3_testbed/ns3_programs
     mkdir build
     cd build
     cmake ..
@@ -50,7 +50,7 @@ Start the testbed GUI in its own command window, selecting the filename to outpu
 ## Start the ns-3 Wifi Simulator Program
 Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`[-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
 
-    cd ~/gits/ns3_testbed/ns3_mobility/build
+    cd ~/gits/ns3_testbed/ns3_programs/build
     ./ns3_mobility [-c <count>] [-l <length>]
 
 ## Start the Robots
