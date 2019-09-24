@@ -16,13 +16,15 @@ Set library and path variables so your environment can find ns-3.  Put this in y
     export PATH=$HOME/repos/ns-3-custom/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-custom/ns-3.29/build/src/tap-bridge:$PATH
 
 ## Build the ns-3 Wifi Emulator program
-Build the Wifi emulator program.  It will flow Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.  Wifi is highly configurable, see [[Configuring the Wifi Module]].  For a default build:
+Build the Wifi emulator program.  It will flow Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
 
     cd ~/gits/ns3_testbed/ns3_programs
     mkdir build
     cd build
     cmake ..
     make
+
+Wifi is highly configurable, see [[Configuring the Wifi Module]].
 
 ## Build the Testbed Runner
 Build the C++ program that runs the ROS2 nodes:
