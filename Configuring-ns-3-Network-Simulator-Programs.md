@@ -30,7 +30,11 @@ This sets the following:
 * Network mode to `AdhocWifiMac`.
 
 # `ns3_csma`
-This program uses default CSMA (wired) settings.
+This program uses default CSMA (wired) settings:
+
+    // install the CSMA devices onto our ns3_nodes
+    ns3::CsmaHelper csma;
+    ns3::NetDeviceContainer devices = csma.Install(ns3_nodes);
 
 # Creating Other ns-3 Programs
 To create other ns-3 programs: update `CMakeLists.txt`, run `cmake`, run `make`.
