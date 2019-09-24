@@ -24,7 +24,7 @@ Here is our default configuration:
 
 This sets the following:
 
-* 802.11 standard to 802.11a.
+* 802.11 physical layer model to 802.11a.
 * Data mode to `OfdmRate54Mbps`.
 * Physical layer implementation to `YansWifi` with default power values.
 * Network mode to `AdhocWifiMac`.
