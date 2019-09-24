@@ -103,7 +103,7 @@ With four robots transmitting at 10 Hz but staggered by 88 ms, after gathering d
 
 https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_staggered.csv.pdf
 
-## CSMA Instead of Wifi
+# CSMA Instead of Wifi
 We run `ns3_csma` instead of `ns3_mobility` to connect robots with CSMA (wired) instead of Wifi:
 
     cd ~/gits/ns3_testbed/ns3_mobility/build
@@ -113,3 +113,8 @@ We run `ns3_csma` instead of `ns3_mobility` to connect robots with CSMA (wired) 
 
 4 out 1 in CSMA staggered: https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_csma_staggered.csv.pdf.
 
+## CSMA Swarm of 100
+Increase network namespaces and network devices:
+
+    cd ~/gits/ns3_gazebo/scripts
+    sudo ./nns_setup.py setup -c 100
