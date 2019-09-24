@@ -23,7 +23,7 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
 
 * Start ns-3 to support two robots:
 
-      cd ~/gits/ns3_testbed/ns3_mobility/build
+      cd ~/gits/ns3_testbed/ns3_programs/build
       ./ns3_mobility -c 2 -l 2
 
 * Start the two robots given the `scenario1.csv` scenario:
@@ -106,7 +106,7 @@ https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_stagger
 # CSMA Instead of Wifi
 We run `ns3_csma` instead of `ns3_mobility` to connect robots with CSMA (wired) instead of Wifi:
 
-    cd ~/gits/ns3_testbed/ns3_mobility/build
+    cd ~/gits/ns3_testbed/ns3_programs/build
     ./ns3_csma -c 5
 
 4 out 1 in CSMA simultaneous: https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_out_1_in_csma.csv.pdf.
