@@ -20,7 +20,7 @@ Developers with RSA key installed may prefer this:
     git clone git@github.com:nps-ros2/ns3_testbed.git
 
 # Overview
-The testbed modules consist of the robot swarm, the testbed GUI, and the Wifi program:
+The testbed modules consist of the robot swarm (light green), the testbed GUI (light blue), and the Wifi program (light yellow):
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/overview.png)
 
