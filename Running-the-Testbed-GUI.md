@@ -3,7 +3,7 @@ The Testbed GUI captures information about packet flow between robots and 1) dis
 # Running the Testbed GUI
 Start the testbed GUI in its own command window:
 
-    cd  ~/gits/ns3_testbed/ns3_testbed_gui
+    cd  ~/gits/ns3_testbed/testbed_gui
     ./tg.py [-o <output file>]
 
 The optional output file defaults to `_output_file`.
