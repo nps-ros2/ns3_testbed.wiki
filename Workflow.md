@@ -46,7 +46,7 @@ Although not required, it may be useful to start Wireshark, if just to see the r
 ## Start the Testbed GUI
 Start the testbed GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed GUI]]:
 
-    cd  ~/gits/ns3_testbed/ns3_testbed_gui
+    cd  ~/gits/ns3_testbed/testbed_gui
     ./tg.py [-o <output file>]
 
 ## Start the ns-3 Wifi Simulator Program
