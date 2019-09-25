@@ -14,6 +14,10 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2,odometry,keep_last,0,reliable,volatile,,
 
+You may prepare this by exporting a spreadsheet.  Here is an example:
+
+
+
 ## Run
 
 * Start the Testbed GUI:
