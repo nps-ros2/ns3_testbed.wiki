@@ -18,7 +18,7 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
 
 * Start the Testbed GUI:
 
-      cd ~/gits/ns3_testbed/ns3_testbed_gui
+      cd ~/gits/ns3_testbed/testbed_gui
       ./tg.py -o scenario1_data.csv
 
 * Start ns-3 to support two robots:
@@ -38,7 +38,7 @@ Prepare scenario CSV file `scenario1.csv` in `cd ~/gits/ns3_testbed/cpp_testbed_
 Create the plot from the generated `scenario1_data.csv` file:
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py -i ../ns3_testbed_gui/scenario1_data.csv -m 3 -w "Large Dataset"
+    ./plot_latency.py -i ../testbed_gui/scenario1_data.csv -m 3 -w "Large Dataset"
 
 Here is the output:
 
@@ -72,7 +72,7 @@ Scenario file `scenario2.csv`:
 
 ## Anlysis
 
-* Create the plot using `./plot_latency.py -i ../ns3_testbed_gui/scenario2_data.csv -m 70 -w "Zhaolin's Setup"`.
+* Create the plot using `./plot_latency.py -i ../testbed_gui/scenario2_data.csv -m 70 -w "Zhaolin's Setup"`.
 
 Here is the output:
 
