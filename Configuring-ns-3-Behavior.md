@@ -56,7 +56,7 @@ This sets the following:
 Wifi settings may be changed by changing code.  For alternate Wifi settings, we recommend that you start with`ns3_mobility.cpp`, copy it to, for example, `ns3_my_wifi.cpp`, change it, set up `CMakeLists.txt` to build it, then build it using `cmake` amd `make`.  
 
 # `ns3_csma`
-This program uses default CSMA (wired) settings:
+This program uses default CSMA settings for a wired instead of wireless setup:
 
     // install the CSMA devices onto our ns3_nodes
     ns3::CsmaHelper csma;
