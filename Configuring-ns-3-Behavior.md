@@ -22,7 +22,7 @@ where:
 * Mobility starts the section for defining node mobility.
 * Column `Node` identifies the robot node name, starting with `R`, and one of `R1`, `R2`, `R3`, etc.  The number of `R*` nodes is set using the count parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
 * Columns `X` and `Y` define robot antenna positions, in meters.
-* Column `Walks` sets whether the robot will be stationary or will use ns-3's random walk mobility model.
+* Column `Walks` sets whether the robot is stationary or uses ns-3's random walk mobility model.
 
 # `ns3_mobility`
 The `ns3_mobility` program models a Wifi ad hoc network: https://www.nsnam.org/docs/models/html/wifi.html.  Also see wifi-module-doc-5.pdf.  Here is the Wifi section of code in `ns3_mobility.cpp`:
