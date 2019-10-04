@@ -14,7 +14,7 @@ You can check that your network namespaces and devices are installed by typing:
 
 Here is a simplified drawing of four network namespaces and their associated ports:
 
-![nns with 4 Wifi](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple4.png)
+![nns with 4 Wifi](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/nns_simple4.png)
 
 As is, these ports are not connected to anything.  The ns-3 Wifi program connects these ports based on your Wifi configuration.
 
@@ -28,7 +28,7 @@ Script `nns_setup.py` installs network namespaces and network interfaces:
 
 Here is the setup for two namespaces:
 
-![nns detail](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_detail.png)
+![nns detail](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/nns_wifi_detail.png)
 
 ### nns
 
