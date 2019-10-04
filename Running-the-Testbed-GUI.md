@@ -1,4 +1,5 @@
-The Testbed GUI captures information about packet flow between robots and 1) displays this information in a real-time table and 2) saves it to a file so a latency plot may be created.
+The testbed Monitor consists of the Testbed GUI and a post-processing program for producing plots.
+The Testbed GUI captures information about packet flow between robots and 1) displays this information in a real-time table and 2) saves the packet flow log to a file so flow plots may be generated.
 
 # Running the Testbed GUI
 Start the testbed GUI in its own command window:
@@ -14,11 +15,11 @@ It is good to have the testbed GUI running before running the robots because the
 
 When working smoothly, latency variance in the GUI table will stabilize and the message index will increment at a consistent rate.  Also, the ns-3 program will not say "Hard real-time limit exceeded".
 
-# Creating the latency plot
-Create the latency plot by running `plot_latency.py`, specifying the input file, maximum latency, and whether to write the plot to a .pdf file:
+# Plotting flow analytics
+Plot latency and loss analytics by running `plot_analytics.py`, specifying the input file, maximum latency, and whether to write the plot to a .pdf file:
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py [-i <input file>] [-m <max latency>] [-w]
+    ./plot_analytics.py [-i <input file>] [-m <max latency>] [-w]
 
 # Details
 The testbed GUI captures information about all messages sent between robots.  This information consists of:
