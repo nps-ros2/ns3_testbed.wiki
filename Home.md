@@ -32,7 +32,7 @@ The testbed modules consist of the robot swarm (light green), the testbed monito
 * Within the **testbed monitor**, the `tg.py` GUI program reads the network flow log to provide real-time latency table and a graphable latency report and the `plot_csv_log.py` tool creates latency and loss graphs from the log.
 * Wireshark may also be used to observe network flows.
 
-# Testbed Components
+Software components involved are:
 
 * Testbed Runner
 * Wifi Simulator
