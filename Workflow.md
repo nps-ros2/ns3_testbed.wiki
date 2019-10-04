@@ -24,7 +24,7 @@ Build the network simulator programs.  For example the `ns3_mobility` program fl
     cmake ..
     make
 
-ns-3 network simulator programs are highly configurable, see [[Configuring ns-3 Network Simulator Programs]].
+ns-3 network simulator programs are highly configurable, see [[Configuring ns-3 behavior]].
 
 ## Build the Testbed Runner
 Build the C++ program that runs the ROS2 nodes:
