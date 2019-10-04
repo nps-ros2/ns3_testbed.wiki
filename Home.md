@@ -20,12 +20,12 @@ Developers with RSA key installed may prefer this:
     git clone git@github.com:nps-ros2/ns3_testbed.git
 
 # Overview
-The testbed modules consist of the robot swarm (light green), the testbed GUI (light blue), and the Wifi program (light yellow):
+The testbed modules consist of the robot swarm (light green), the testbed monitor (light blue), and the Wifi program (light yellow):
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/overview.png)
 
 * The robot swarm is launched using the **testbed runner**.  Robots in this swarm write network flow information to the network flow log.
 * Wifi network flow is managed using the **ns-3 Wifi simulator program**.
-* The **testbed GUI** reads the network flow log to provide real-time latency table and a graphable latency report.
+* Within the **testbed monitor**, the `tg.py` GUI program reads the network flow log to provide real-time latency table and a graphable latency report and the `plot_csv_log.py` tool creates latency and loss graphs from the log.
 * Wireshark may also be used to observe network flows.
 * Setup is required to install ROS2, ns-3, network namespaces, and network ports.
