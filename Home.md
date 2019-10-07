@@ -17,30 +17,21 @@ For consistency with documentation, we suggest cloning under `~/gits`:
     cd gits
     git clone https://github.com/nps-ros2/ns3_testbed.git
 
-Developers with RSA key installed may prefer this:
-
-    git clone git@github.com:nps-ros2/ns3_testbed.git
+Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:nps-ros2/ns3_testbed.git`.
 
 # Setup
 Install ROS2, ns-3, network namespaces, and network ports, see [[Workflow]].
 
 # Overview
-Testbed modules consist of the robot swarm (light green), the testbed monitor (light blue), and the Wifi program (light yellow):
+Testbed modules consist of the robot swarm (light green), Wifi network simulation (light yellow), and the testbed monitor (light blue):
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/overview.png)
 
-* Run the **testbed runner** to launch the **robot swarm**.  Robots in this swarm generate and receive network traffic and write network flow information to the network flow log.
-* Run the **ns-3 Wifi simulator program** to flow **Wifi** network traffic between ROS2 nodes using your Wifi network configuration and antenna mobility model.
-* Run **testbed monitor** program `testbed_monitor.py` to read the network flow log and to provide real-time latency table and a graphable latency report and the `plot_csv_log.py` tool creates latency and loss graphs from the log.
+* Run the testbed runner program to launch the robot swarm.  Robots in this swarm generate and receive network traffic and write network flow information to the network flow log.
+* Run the ns-3 Wifi simulator program to flow Wifi network traffic between ROS2 nodes using your Wifi network configuration and antenna mobility model.
+* Run the testbed monitor program to capture network metadata and to see realtime flow.  Also run analytics to create latency and loss graphs.
 * Wireshark may also be used to observe network flows.
 
-Software components involved are:
-
-* Testbed Runner
-* Wifi Simulator
-* Testbed Monitor
-* Wireshark, if desired
-
-Here is a graphic of these components:
+The testbed runner and the Wifi simulator take configuration parameters to define the robot scenario and the Wifi configuration.  The testbed monitor and Wireshark provide network analytics.  Here is a graphic of these four components:
 
 ![Modules](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/modules.png)
