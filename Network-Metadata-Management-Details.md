@@ -4,18 +4,27 @@ Robots transmit and receive subscription data.  We create and use network metada
 Here is how we create and use network metadata:
 
 * Define our scenario:
+
   First, we define our robot scenario and network characteristics.  The values we select define what subscriptions will travel between what robots, at what rate, with what QoS and Security profiles, using what Wifi network configuration, and with what type of robot mobility.  These settings can easily cause network saturation and data loss.  We want to know latency and loss for the scenarios we define.
 * Prepare transmission data:
-  Robots transmit subscription data based on scenario settings defined in the scenario configuration file.  Before transmitting this data, however, we wrap it in a ROS2 msg data structure (see https://index.ros.org//doc/ros2/Tutorials/Rosidl-Tutorial/ and https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/msg/TestbedMessage.msg) and add information about the transmission that we will need for reporting about network latency and loss.  Here is the packet data we prepare for transmission:
+
+  Robots transmit subscription data based on scenario settings defined in the scenario configuration file.  Before transmitting this data, however, we wrap it in a ROS2 msg data structure and add information about the transmission that we will need for reporting about network latency and loss.  Here is the packet data we prepare for transmission:
   * Timestamp in nanoseconds.
   * The name of the robot transmitting the subscription
   * The name of the subscription
   * The count of how many times this robot sent this subscription.
   * The actual message, where its length is the length defined in the scenario file and where its value is the byte used as the first letter of the subscription name.
-* Transmit data
+
+  Here are some links about this process:
+  * Working with ROS2 msg data structures: https://index.ros.org//doc/ros2/Tutorials/Rosidl-Tutorial/
+  * Our testbed msg file: https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/msg/TestbedMessage.msg
+  * Our robot publisher and subscriber callback code: https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/src/testbed_robot_callbacks.cpp
+* Transmit data:
+
   Transmit the prepared data using the frequency and QoS parameters defined in the scenario configuration file and any security settings defined for the subscriptions.
 * Receive network data and log network metadata:
-  When a robot receives subscription data it prepares and sends out a network metadata log.  The network metadata log consists of the following fields, encoded as a CSV string:
+
+  Robots that receive subscrition data prepare and send out network metadata logs.  Network metadata logs consists of the following fields, encoded as a CSV string:
   * The source and destination robot names with a "-" in between.
   * The subscription name.
   * The message size for the whole `TestbedMessage` data structure, not just the size of the message portion.
@@ -24,10 +33,12 @@ Here is how we create and use network metadata:
   * The timestamp of when the message was sent, in nanoseconds.
   * The latency between the time the message was processed by the subscriber robot and the timestamp, in milliseconds.
   Once the network metadata log is composed, it is written to a Named Pipe for consumption by the Testbed Monitor.
-* Consuming the network metadata log:
+* Consume the network metadata log:
+
   The Testbed Monitor consumes the network metadata logs from all the robots, stores them for future analytics, and updates its realtime table.
-* Creating graphs:
+* Create graphs:
+
   As a post-processing step, we run analytics on stored network metadata logs to produce latency and loss graphs.
 
 # The Testbed Named Pipe
-The Testbed Named Pipe is an Operating System pipe that our testbed programs create and use for moving data between programs.  If you have run the testbed monitor then you can see the named pipe by listing it in your home directory: `ls ~/_testbed_pipe.pipe`.  Robots that receive data write network metadata logs to this pipe.  Because robots can run concurrently on multiple processors, they lock the named pipe before writing to it so logs don't get fragmented.  The testbed monitor consumes the logs from all robots in order to perform network flow analytics.
+The Testbed Named Pipe is an Operating System pipe that our testbed programs create and use for moving data between programs.  If you have run the testbed monitor then you can see the named pipe by listing it in your home directory: `ls ~/_testbed_pipe.pipe`.  Robots that receive data write network metadata logs to this pipe.  Because robots can run concurrently on multiple processors, they lock this pipe before writing to it so logs don't get fragmented.  The testbed monitor consumes logs from all robots in order to perform network flow analytics.
