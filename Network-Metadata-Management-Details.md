@@ -1,4 +1,4 @@
-Robots transmit and receive subscription data.  We create and use network metadata so we can perform network flow analytics.
+Robots transmit and receive subscription data.  We create network metadata and send it to the testbed monitor so we can perform network flow analytics.
 
 # Network Metadata
 Here is how we create and use network metadata:
