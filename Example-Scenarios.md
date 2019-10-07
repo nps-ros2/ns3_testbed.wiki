@@ -20,10 +20,10 @@ You may prepare this by exporting a spreadsheet.  Here is an example:
 
 ## Run
 
-* Start the Testbed GUI:
+* Start the Testbed Monitor:
 
-      cd ~/gits/ns3_testbed/testbed_gui
-      ./tg.py -o scenario1_data.csv
+      cd ~/gits/ns3_testbed/testbed_monitor
+      ./testbed_monitor.py -o scenario1_data.csv
 
 * Start ns-3 to support two robots:
 
@@ -41,8 +41,8 @@ You may prepare this by exporting a spreadsheet.  Here is an example:
 ## Analysis
 Create the plot from the generated `scenario1_data.csv` file:
 
-    cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py -i ../testbed_gui/scenario1_data.csv -m 3 -w "Large Dataset"
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py -i scenario1_data.csv -m 3 -w "Large Dataset"
 
 Here is the output:
 
