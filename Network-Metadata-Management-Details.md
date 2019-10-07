@@ -31,14 +31,15 @@ Here is how we create and use network metadata:
   * The number of times the message was sent by the transmitting robot.
   * The number of times the message was received by the receiving robot.
   * The timestamp of when the message was sent, in nanoseconds.
-  * The latency between the time the message was processed by the subscriber robot and the timestamp, in milliseconds.
-  Once the network metadata log is composed, it is written to a Named Pipe for consumption by the Testbed Monitor.
+  * The latency calculated as the difference between the time the message was processed by the subscriber robot and the timestamp in the published message, in milliseconds.
+
+  Once the network metadata log is composed, it is written to the testbed monitor's named pipe for consumption by the Testbed Monitor.
 * Consume the network metadata log:
 
-  The Testbed Monitor consumes the network metadata logs from all the robots, stores them for future analytics, and updates its realtime table.
+  The Testbed Monitor consumes the network metadata logs from the named pipe, stores them for future analytics, and updates its realtime table.
 * Create graphs:
 
   As a post-processing step, we run analytics on stored network metadata logs to produce latency and loss graphs.
 
-# The Testbed Named Pipe
-The Testbed Named Pipe is an Operating System pipe that our testbed programs create and use for moving data between programs.  If you have run the testbed monitor then you can see the named pipe by listing it in your home directory: `ls ~/_testbed_pipe.pipe`.  Robots that receive data write network metadata logs to this pipe.  Because robots can run concurrently on multiple processors, they lock this pipe before writing to it so logs don't get fragmented.  The testbed monitor consumes logs from all robots in order to perform network flow analytics.
+# The Testbed's Named Pipe
+The testbed's named pipe is an Operating System pipe that our testbed programs create and use for moving network matadata logs from robots that receive data to the testbed monitor program that consumes these logs and performs network flow analytics.  If you have run the testbed monitor then you can see the named pipe in your home directory by typing: `ls ~/_testbed_pipe.pipe`.  Because robots can run concurrently on multiple processors, they lock the pipe before writing to it so logs don't get fragmented.
