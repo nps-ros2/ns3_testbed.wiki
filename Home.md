@@ -23,7 +23,7 @@ Developers that have RSA keys installed may prefer to clone using `git clone git
 Install ROS2, ns-3, network namespaces, and network ports, see [[Workflow]].
 
 # Overview
-Testbed modules consist of the robot swarm (light green), Wifi network simulation (light yellow), and the testbed monitor (light blue):
+Testbed modules consist of the robot swarm (light green), Wifi network simulation (light yellow), and the testbed monitor (light blue).  Network metadata flows are managed by the operating system using a named pipe.
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/overview.png)
 
