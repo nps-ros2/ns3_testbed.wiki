@@ -24,7 +24,8 @@ Build the network simulator programs.  For example the `ns3_mobility` program fl
     cmake ..
     make
 
-ns-3 network simulator programs are highly configurable, see [[Configuring ns-3 behavior]].
+## Configure ns-3 Behavior
+Configure the mobility model and other ns-3 network simulator attributes, see [[Configuring ns-3 behavior]].
 
 ## Build the Testbed Runner
 Build the C++ program that runs the ROS2 nodes:
@@ -43,11 +44,11 @@ Although not required, it may be useful to start Wireshark, if just to see the r
 
     sudo wireshark
 
-## Start the Testbed GUI
-Start the testbed GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed Monitor]]:
+## Start the Testbed Monitor
+Start the testbed monitor GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed Monitor]]:
 
-    cd  ~/gits/ns3_testbed/testbed_gui
-    ./tg.py [-o <output file>]
+    cd  ~/gits/ns3_testbed/testbed_monitor
+    ./testbed_monitor.py [-o <output file>]
 
 ## Start the ns-3 Wifi Simulator Program
 Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`[-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
