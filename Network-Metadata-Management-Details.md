@@ -12,7 +12,7 @@ Here is how we create and use network metadata:
   * Timestamp in nanoseconds.
   * The name of the robot transmitting the subscription
   * The name of the subscription
-  * The count of how many times this robot sent this subscription.
+  * The number of times this robot sent this subscription.
   * The actual message, where its length is the length defined in the scenario file and where its value is the byte used as the first letter of the subscription name.
 
   Here are some links about this process:
@@ -28,8 +28,8 @@ Here is how we create and use network metadata:
   * The source and destination robot names with a "-" in between.
   * The subscription name.
   * The message size for the whole `TestbedMessage` data structure, not just the size of the message portion.
-  * The count of times the message was sent by the transmitting robot.
-  * The count of times the message was received by the receiving robot.
+  * The number of times the message was sent by the transmitting robot.
+  * The number of times the message was received by the receiving robot.
   * The timestamp of when the message was sent, in nanoseconds.
   * The latency between the time the message was processed by the subscriber robot and the timestamp, in milliseconds.
   Once the network metadata log is composed, it is written to a Named Pipe for consumption by the Testbed Monitor.
