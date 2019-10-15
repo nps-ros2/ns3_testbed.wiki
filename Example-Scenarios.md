@@ -70,7 +70,7 @@ Scenario file `scenario2.csv`:
 ## Run
 
 * Start the Testbed GUI using `./tg.py -o scenario2_data.csv`
-* Start ns-3 to support five robots with 2-meter mobility using `./ns3_mobility -c 5 -l 2`
+* Start ns-3 to support five robots, 1 stationary, 4 mobile, with 2-meter mobility using `./ns3_mobility -s ns3_1_4.csv -c 5 -l 12`
 * Start the five robots using `./testbed_runner -c 5 -i scenario2.csv -n -p`
 * Allow the simulation to run, then stop the started programs.
 
