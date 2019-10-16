@@ -1,0 +1,70 @@
+See [[Workflow]] for setup.
+
+# Sensor
+This example models four robots talking to one robot as follows:
+
+![1 talking to 4](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/1_4.png)
+
+The scenario setup file defining 10-byte messages at 2 Hz using QoS history=keep_last, depth=5, reliability=best_effort, and durability=volatile is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/example_keep_last_5.csv and shown here:
+
+    Publish,,,,,,,
+    Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
+    R1,odometry,2,10,keep_last,5,best_effort,volatile
+    ,,,,,,,
+    Subscribe,,,,,,,
+    Node,Subscription,History,Depth,Reliability,Durability,,
+    R2-5,odometry,keep_last,5,best_effort,volatile,,
+
+The ns-3 setup file is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/ns3_25_7.csv and shown here:
+
+    mobility,,,
+    Node,X,Y,Walks
+    R1,0,0,false
+    R2,25.7,0,false
+    R3,0,25.7,false
+    R4,-25.7,0,false
+    R5,0,-25.7,false
+
+## Run
+
+* Start the Testbed Monitor, specifying to write output to file `sensor.csv`:
+
+      cd ~/gits/ns3_testbed/testbed_monitor
+      ./testbed_monitor.py -o sensor.csv
+
+* Start the ns-3 simulator program, providing setup file `ns3_25_7.csv`:
+
+      cd ~/gits/ns3_testbed/ns3_programs/build
+      ./ns3_mobility -s ns3_25_7.csv
+
+* Start the robots, providing setup file `example_keep_last_5.csv`:
+
+      sudo /bin/bash
+      cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+      ./testbed_runner -c 2 -i example_keep_last5.csv -n -p
+
+* Allow the simulation to run for a few minutes, then stop the started programs.
+
+## Analysis
+The testbed monitor created output in CSV file `sensor.csv` for post-processing using the `plot_analytics.py` program.
+
+* Create plots from the data in this CSV file, specifying the output name, plot title text, and parameters:
+
+      cd ~/gits/ns3_testbed/testbed_monitor
+      ./plot_analytics.py sensor.csv "keep last 5, best_effort, volatile", -m 100 -w sensor
+
+Here are the results:
+
+Latency:
+
+![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_latency.png)
+
+Loss:
+
+![Loss](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_loss.png)
+
+Throughput:
+
+![Throughput](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_throughput.png)
+
+
