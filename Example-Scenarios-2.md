@@ -1,11 +1,11 @@
 See [[Workflow]] for setup.
 
-# Sensor
-This example models four robots talking to one robot as follows:
+# Sensor QoS
+This example models four robots talking to one robot using Sensor QoS, as follows:
 
 ![1 talking to 4](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/1_4.png)
 
-The scenario setup file defining 10-byte messages at 2 Hz using QoS history=keep_last, depth=5, reliability=best_effort, and durability=volatile is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/example_keep_last_5.csv and shown here:
+The scenario setup file for this example defines 10-byte messages at 2 Hz using QoS history=keep_last, depth=5, reliability=best_effort, and durability=volatile.  It is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/example_keep_last_5.csv and is shown here:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
@@ -15,7 +15,7 @@ The scenario setup file defining 10-byte messages at 2 Hz using QoS history=keep
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-5,odometry,keep_last,5,best_effort,volatile,,
 
-The ns-3 setup file is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/ns3_25_7.csv and shown here:
+The ns-3 setup file for this example is at https://github.com/nps-ros2/ns3_testbed/blob/master/csv_setup/ns3_25_7.csv and is shown here:
 
     mobility,,,
     Node,X,Y,Walks
@@ -46,14 +46,16 @@ The ns-3 setup file is at https://github.com/nps-ros2/ns3_testbed/blob/master/cs
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
 ## Analysis
-The testbed monitor created output in CSV file `sensor.csv` for post-processing using the `plot_analytics.py` program.
-
-* Create plots from the data in this CSV file, specifying the output name, plot title text, and parameters:
+When we ran the testbed monitor, it created output in CSV file `sensor.csv`.  Post-process this output using the `plot_analytics.py` program, specifying the output name, plot title text, maximum latency, and the root name of the output file to write to:
 
       cd ~/gits/ns3_testbed/testbed_monitor
       ./plot_analytics.py sensor.csv "keep last 5, best_effort, volatile", -m 100 -w sensor
 
 Here are the results:
+
+Latency point plot:
+
+![Latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_latency_points.png)
 
 Latency:
 
