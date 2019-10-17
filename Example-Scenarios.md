@@ -42,7 +42,7 @@ You may prepare this by exporting a spreadsheet.  Here is an example:
 Create the plot from the generated `scenario1_data.csv` file:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py -i scenario1_data.csv -m 3 -w "Large Dataset"
+    ./plot_analytics.py scenario1_data.csv -m 3 -w "Large Dataset"
 
 Here is the output:
 
