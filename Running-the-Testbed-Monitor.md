@@ -16,10 +16,10 @@ It is good to have the testbed monitor running before running the robots because
 When working smoothly, latency variance in the GUI table will stabilize and the message index will increment at a consistent rate.  The ns-3 program will say "Hard real-time limit exceeded" if it is unable to keep up with the network traffic load.
 
 # Plotting flow analytics
-Plot latency and loss analytics by running `plot_analytics.py`, specifying the input file, maximum latency, and whether to write the plot to a .pdf file:
+Plot latency and loss analytics by running `plot_analytics.py`, specifying the input file, maximum latency, and whether to write the plots to .png files:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py [-i <input file>] [-m <max latency>] [-w]
+    ./plot_analytics.py <input file> <"title"> [-m <max latency>] [-b <bar period>] [-w <outfile prefix>]
 
 # Details
 The testbed GUI captures information about all messages sent between robots.  This information consists of:
@@ -34,7 +34,7 @@ The testbed GUI captures information about all messages sent between robots.  Th
 The testbed GUI presents this information two ways:
 
 * In a table, refreshed once per second.
-* In output file `_output_file` in CSV format.  Use `testbed_monitor/plot_analytics.py` to plot latency results.
+* In the output file in CSV format.  Use `testbed_monitor/plot_analytics.py` to plot statistics about the information flows.
 
 Internally, network metadata is managed as follows:
 
