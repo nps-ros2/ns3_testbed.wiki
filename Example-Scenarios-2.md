@@ -46,7 +46,7 @@ The ns-3 setup file for this example is at https://github.com/nps-ros2/ns3_testb
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
 ## Analysis
-When we ran the testbed monitor, it created output in CSV file `sensor.csv`.  Post-process this output using the `plot_analytics.py` program, specifying the output name, plot title text, maximum latency, and the root name of the output file to write to:
+When we ran the testbed monitor, it created output in CSV file `sensor.csv`.  We post-processed this output using the `plot_analytics.py` program, specifying the output name, plot title text, maximum latency, and the root name of the output file to write to:
 
       cd ~/gits/ns3_testbed/testbed_monitor
       ./plot_analytics.py sensor.csv "keep last 5, best_effort, volatile", -m 100 -w sensor
