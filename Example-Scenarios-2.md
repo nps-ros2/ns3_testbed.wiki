@@ -72,6 +72,7 @@ Throughput:
 # 3V3
 Two teams, three drones each, 1 ground station, random walk drones, in range, Sensor QoS.
 
+## Configuration
 Scenario setup in `example_3v3.csv`:
 
     Publish,,,,,,,
@@ -94,3 +95,28 @@ ns-3 setup in `ns3_1_gs.csv`:
     Node,X,Y,Walks
     R1,0,0,false
     R2-99,0,0,true
+
+## Run
+Testbed monitor, output to 3v3.csv:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./testbed_monitor.py -o 3v3.csv
+
+ns-3 simulator for 1 GS and random-walk nodes:
+
+    cd ~/gits/ns3_testbed/ns3_programs/build
+    ./ns3_mobility -c 7 -s ns3_1_gs.csv
+
+Robots running the 3v3 scenario:
+
+    sudo /bin/bash
+    cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner -c 7 -i example_3v3.csv -n -p
+
+Allow the simulation to run for a while.
+
+## Analysis
+Create plots:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py 3v3.csv "3v3", -m 100 -w 3v3
