@@ -69,4 +69,28 @@ Throughput:
 
 ![Throughput](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_throughput.png)
 
+# 3V3
+Two teams, three drones each, 1 ground station, random walk drones, in range, Sensor QoS.
 
+Scenario setup in `example_3v3.csv`:
+
+    Publish,,,,,,,
+    Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
+    R1,heartbeat,1,20,keep_last,0,best_effort,volatile
+    R2-7,flight status,2,48,keep_lst,0,best_effort,volatile
+    R2-7,pose,10,56,keep_last,0,best_effort,volatile
+    R1,red pose,10,40,keep_last,0,best_effort,volatile
+    ,,,,,,,
+    Subscribe,,,,,,,
+    Node,Subscription,History,Depth,Reliability,Durability,,
+    R2-7,heartbeat,keep_last,0,best_effort,volatile
+    R1,flight status,keep_last,0,best_effort,volatile
+    R1,pose,keep_last,0,best_effort,volatile
+    R2-7,red pose,keep_last,0,best_effort,volatile
+
+ns-3 setup in `ns3_1_gs.csv`:
+
+    mobility,,,
+    Node,X,Y,Walks
+    R1,0,0,false
+    R2-99,0,0,true
