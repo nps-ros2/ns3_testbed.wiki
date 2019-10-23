@@ -105,7 +105,7 @@ Testbed monitor, output to 3v3.csv:
 ns-3 simulator for 1 GS and random-walk nodes:
 
     cd ~/gits/ns3_testbed/ns3_programs/build
-    ./ns3_mobility -c 7 -s ns3_1_gs.csv
+    ./ns3_mobility -c 7 -l 10 -s ns3_1_gs.csv
 
 Robots running the 3v3 scenario:
 
@@ -119,4 +119,20 @@ Allow the simulation to run for a while.
 Create plots:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py 3v3.csv "3v3", -m 100 -w 3v3
+    ./plot_analytics.py 3v3.csv "3v3" -m 100 -w 3v3
+
+Latency point plot:
+
+![3v3 latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_latency_points.png)
+
+Latency:
+
+![3v3 latency plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_latency.png)
+
+Loss:
+
+![3v3 loss plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_loss.png)
+
+Throughput:
+
+![3v3 throughput plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_throughput.png)
