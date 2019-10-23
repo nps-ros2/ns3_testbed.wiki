@@ -136,3 +136,22 @@ Loss:
 Throughput:
 
 ![3v3 throughput plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_throughput.png)
+
+# 6v6
+6v6 shows that after several minutes, traffic stabilizes.
+
+Latency point plot:
+
+![6v6 latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/6v6_latency_points.png)
+
+Latency:
+
+![6v6 latency plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/6v6_latency.png)
+
+Loss:
+
+![6v6 loss plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/6v6_loss.png)
+
+Throughput:
+
+![6v6 throughput plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/6v6_throughput.png)
