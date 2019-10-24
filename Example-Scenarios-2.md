@@ -1,5 +1,7 @@
 See [[Workflow]] for setup.
 
+**NOTE: This is a preliminary DRAFT.  Graphs look wrong.  Math needs evaluated.**
+
 # Sensor QoS
 This example models four robots talking to one robot using Sensor QoS, as follows:
 
