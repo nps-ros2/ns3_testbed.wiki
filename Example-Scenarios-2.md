@@ -121,7 +121,7 @@ Allow the simulation to run for a while.
 Create plots:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py 3v3.csv "3v3" -m 100 -w 3v3
+    ./plot_analytics.py 3v3.csv "3v3" -m 30 -w 3v3
 
 Latency point plot:
 
