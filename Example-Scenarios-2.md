@@ -155,7 +155,7 @@ Robots running the 6v6 scenario:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner -c 7 -i example_6v6.csv -n -p
+    ./testbed_runner -c 7 -i example_6v6.csv -n -p -s
 
 Allow the simulation to run for a while.
 
