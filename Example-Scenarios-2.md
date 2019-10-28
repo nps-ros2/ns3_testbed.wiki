@@ -160,7 +160,12 @@ Robots running the 6v6 scenario:
 Allow the simulation to run for a while.
 
 ## Analysis
-6v6 shows that after several minutes, traffic stabilizes.
+Create plots:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py 6v6.csv "6v6" -m 30 -w 6v6
+
+Note that robots are started at staggered intervals.  Otherwise, it takes several minutes for traffic to stabilize.
 
 Latency point plot:
 
