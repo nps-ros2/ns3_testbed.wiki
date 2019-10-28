@@ -72,7 +72,7 @@ Throughput:
 ![Throughput](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/sensor_throughput.png)
 
 # 3V3
-Two teams, three drones each, 1 ground station, random walk drones, in range, Sensor QoS.
+3v3 consists of 7 robots: two teams, three drones each, 1 ground station.  Mobility is random walk, in range, and QoS is the ROS2 Sensor QoS model.
 
 ## Configuration
 Scenario setup in `example_3v3.csv`:
@@ -83,7 +83,7 @@ Scenario setup in `example_3v3.csv`:
     R2-7,flight status,2,48,keep_lst,0,best_effort,volatile
     R2-7,pose,10,56,keep_last,0,best_effort,volatile
     R1,red pose,10,40,keep_last,0,best_effort,volatile
-    ,,,,,,,
+    ,,,,,,, and QoS is random walk drones, in range, Sensor QoS.
     Subscribe,,,,,,,
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-7,heartbeat,keep_last,0,best_effort,volatile
@@ -140,6 +140,26 @@ Throughput:
 ![3v3 throughput plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/3v3_throughput.png)
 
 # 6v6
+## Run
+Testbed monitor, output to 6v6.csv:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./testbed_monitor.py -o 6v6.csv
+
+ns-3 simulator for 1 GS and random-walk nodes:
+
+    cd ~/gits/ns3_testbed/ns3_programs/build
+    ./ns3_mobility -c 7 -l 10 -s ns3_1_gs.csv
+
+Robots running the 6v6 scenario:
+
+    sudo /bin/bash
+    cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner -c 7 -i example_6v6.csv -n -p
+
+Allow the simulation to run for a while.
+
+## Analysis
 6v6 shows that after several minutes, traffic stabilizes.
 
 Latency point plot:
