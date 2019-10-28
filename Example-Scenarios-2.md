@@ -43,7 +43,7 @@ The ns-3 setup file for this example is at https://github.com/nps-ros2/ns3_testb
 
       sudo /bin/bash
       cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-      ./testbed_runner -c 2 -i example_keep_last_5.csv -n -p
+      ./testbed_runner -c 5 -i example_keep_last_5.csv -n -p
 
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
