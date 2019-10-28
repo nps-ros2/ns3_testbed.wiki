@@ -149,13 +149,13 @@ Testbed monitor, output to 6v6.csv:
 ns-3 simulator for 1 GS and random-walk nodes:
 
     cd ~/gits/ns3_testbed/ns3_programs/build
-    ./ns3_mobility -c 7 -l 10 -s ns3_1_gs.csv
+    ./ns3_mobility -c 13 -l 10 -s ns3_1_gs.csv
 
 Robots running the 6v6 scenario:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner -c 7 -i example_6v6.csv -n -p -s
+    ./testbed_runner -c 13 -i example_6v6.csv -n -p -s
 
 Allow the simulation to run for a while.
 
