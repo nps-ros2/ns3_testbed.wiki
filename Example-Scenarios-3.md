@@ -196,5 +196,30 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_csma_latency.png)
 
+# Reversed Flow
+This section describes latency when flows are reversed: 4 robots communicate to 1 robot using Wifi.
+
+## Transmit Simultaneously
+Four robots attempt to transmit at the same time, showing that collisions cause staggered latency:
+
+Latency point plot:
+
+![Latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_to_1_latency_points.png)
+
+Latency:
+
+![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_to_1_latency.png)
+
+## Transmit Staggered
+Four robots transmit at staggered intervals, showing an independent variation in latency:
+
+Latency point plot:
+
+![Latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_to_1_staggered_latency_points.png)
+
+Latency:
+
+![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/4_to_1_staggered_latency.png)
+
 
 
