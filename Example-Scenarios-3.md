@@ -6,7 +6,7 @@ Contents:
 * Wifi testbed and Wireshark measurements
 * Direct testbed measurements without Wifi
 
-Question: Does measured testbed latency make sense?
+Question: Why does Wireshark suggest microsecond latency while the testbed suggests millisecond latency?
 
 # Setup
 Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
