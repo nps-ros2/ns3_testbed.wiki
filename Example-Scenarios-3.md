@@ -1,4 +1,4 @@
-# Infrastructure vs. Wireshark
+# Infrastructure vs. Wireshark using Wifi
 This section examines latency captured using our testbed infrastructure and variance observed in Wireshark timestamps.
 
 ## Setup
@@ -119,3 +119,35 @@ Here are some captured timestamp values from the testbed capture, where:
       R1,R2,odometry,197,195,10,1498449865
 
 Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
+
+# Infrastructure Performance Without ns-3
+Here we examine our testbed performance without network namespaces or ns-3.  We keep robots within the host network by not setting the network namespaces for the robot processes.
+## Run
+
+* Start the Testbed Monitor, specifying to write output to file `1_to_4_direct.csv`:
+
+      cd ~/gits/ns3_testbed/testbed_monitor
+      ./testbed_monitor.py -o 1_to_4.csv
+
+* Start the robots outside of root (we only use root to change network namespaces), providing setup file `example_keep_last_5.csv`, not selecting to use network namespaces, and selecting to use pipes:
+
+      cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+      ./testbed_runner -c 5 -i example_keep_last_5.csv -p
+
+* Allow the simulation to run for a few minutes, then stop the started programs.
+
+## Analysis
+Post-process `1_to_4_direct.csv`:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py 1_to_4_direct.csv "1_to_4 1 meter spacing", -m 30 -w 1_to_4_direct
+
+Latency point plot:
+
+![Latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_direct_latency_points.png)
+
+Latency:
+
+![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_direct_latency.png)
+
+
