@@ -37,12 +37,12 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 
       sudo wireshark
 
-* Start the Testbed Monitor, specifying to write output to file `sensor.csv`:
+* Start the Testbed Monitor, specifying to write output to file `1_to_4.csv`:
 
       cd ~/gits/ns3_testbed/testbed_monitor
       ./testbed_monitor.py -o 1_to_4.csv
 
-* Start the ns-3 simulator program, providing setup file `ns3_25_7.csv`:
+* Start the ns-3 simulator program, providing setup file `ns3_defaults.csv`:
 
       cd ~/gits/ns3_testbed/ns3_programs/build
       ./ns3_mobility -s ns3_defaults.csv -c 5
@@ -134,7 +134,7 @@ Here we examine our testbed performance without network namespaces or ns-3.  We 
 * Start the Testbed Monitor, specifying to write output to file `1_to_4_direct.csv`:
 
       cd ~/gits/ns3_testbed/testbed_monitor
-      ./testbed_monitor.py -o 1_to_4.csv
+      ./testbed_monitor.py -o 1_to_4_direct.csv
 
 * Start the robots outside of root (we only use root to change network namespaces), providing setup file `example_keep_last_5.csv`, not selecting to use network namespaces, and selecting to use pipes:
 
