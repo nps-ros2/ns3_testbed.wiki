@@ -4,9 +4,11 @@ Contents:
 
 * Setup
 * Wifi testbed and Wireshark measurements
+* Direct measurements without Wifi and without ns-3
+* Direct measurements without Wifi but with ns-3
 * Direct testbed measurements without Wifi
 
-Question: Why does Wireshark suggest microsecond latency while the testbed suggests millisecond latency?
+Question: Why does Wireshark suggest microsecond latency while the testbed suggests millisecond latency?  What is causing this latency?  Why is Wifi latency so great and so sporadic?
 
 # Setup
 Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
@@ -128,7 +130,7 @@ Here are some timestamp values taken from the Testbed timestamp log, where:
 
 Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  For odometry transmit number 195, receive times are 1.63 ms, 3.18 ms, 4.83 ms, and 10.20 ms.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
 
-# Direct Infrastructure Performance Without ns-3
+# Direct Without Wifi and Without ns-3
 Here we examine our testbed performance without network namespaces or ns-3.  We keep robots within the host network by not setting the network namespaces for the robot processes.
 ## Run
 
@@ -158,7 +160,7 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_direct_latency.png)
 
-# Direct Infrastructure Performance with Wired ns-3
+# Direct Without Wifi but With Wired ns-3
 Here we examine our testbed performance with ns-3 in wired CSMA mode.
 ## Run
 
