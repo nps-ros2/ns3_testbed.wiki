@@ -26,6 +26,10 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 
 ## Run
 
+* Start Wireshark:
+
+      sudo wireshark
+
 * Start the Testbed Monitor, specifying to write output to file `sensor.csv`:
 
       cd ~/gits/ns3_testbed/testbed_monitor
@@ -45,6 +49,7 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
 ## Analysis
+### Testbed
 We post-process `1_to_4.csv` to obtain graphs:
 
       cd ~/gits/ns3_testbed/testbed_monitor
@@ -59,3 +64,62 @@ Latency point plot:
 Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_1_meter_latency.png)
+
+### Wireshark
+Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  What is significant here is that all timestamps have a variance of about 0.004 ms.
+
+    No.     Time           Source        Destination        Protocol Length Info
+        808 10.043423218   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
+        809 10.043443176   10.0.0.1      10.0.0.7           RTPS     130    INFO_TS, DATA
+        810 10.043452752   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
+        811 10.043461369   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
+        812 10.543419829   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
+        813 10.543439775   10.0.0.1      10.0.0.7           RTPS     130    INFO_TS, DATA
+        814 10.543449671   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
+        815 10.543458485   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
+        816 11.043413694   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
+        817 11.043437247   10.0.0.1      10.0.0.7           RTPS     130    INFO_TS, DATA
+        818 11.043446936   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
+        819 11.043455734   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
+        820 11.543419550   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
+        821 11.543440390   10.0.0.1      10.0.0.7           RTPS     130    INFO_TS, DATA
+        822 11.543450768   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
+        823 11.543459791   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
+
+Although we do not have a point of reference for latency, we do see that all timestamps have a variance of about 0.004 ms.
+
+Here are some captured timestamp values from the testbed capture, where:
+
+* 5-column transmit lines are: from, to, subscription, tx_count, timestamp
+* 7-column receive lines are: from, to, subscription, tx_count, rx_count, size, timestamp
+
+      R1,R2,odometry,195,0485073460
+      R1,R3,odometry,195,0485073460
+      R1,R4,odometry,195,0485073460
+      R1,R5,odometry,195,0485073460
+      R1,R5,odometry,195,194,10,0486705229
+      R1,R3,odometry,195,194,10,0488254488
+      R1,R4,odometry,195,194,10,0489900937
+      R1,R2,odometry,195,193,10,0495269448
+      R1,R2,odometry,196,0985071086
+      R1,R3,odometry,196,0985071086
+      R1,R4,odometry,196,0985071086
+      R1,R5,odometry,196,0985071086
+      R1,R5,odometry,196,195,10,0986755694
+      R1,R3,odometry,196,195,10,0988223900
+      R1,R4,odometry,196,195,10,0989866143
+      R1,R2,odometry,196,194,10,0995894209
+      R1,R2,odometry,197,1485066749
+      R1,R3,odometry,197,1485066749
+      R1,R4,odometry,197,1485066749
+      R1,R5,odometry,197,1485066749
+      R1,R5,odometry,197,196,10,1486787709
+      R1,R3,odometry,197,196,10,1488202447
+      R1,R4,odometry,197,196,10,1489845058
+      R1,R2,odometry,197,195,10,1498449865
+      R1,R2,odometry,198,1985090016
+      R1,R3,odometry,198,1985090016
+      R1,R4,odometry,198,1985090016
+      R1,R5,odometry,198,1985090016
+
+Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
