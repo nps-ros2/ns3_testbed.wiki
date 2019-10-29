@@ -157,4 +157,41 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_direct_latency.png)
 
+# Direct Infrastructure Performance with Wired ns-3
+Here we examine our testbed performance with ns-3 in wired CSMA mode.
+## Run
+
+* Start the Testbed Monitor, specifying to write output to file `1_to_4_direct.csv`:
+
+      cd ~/gits/ns3_testbed/testbed_monitor
+      ./testbed_monitor.py -o 1_to_4_direct.csv
+
+* Start the ns-3 CSMA simulator program, providing setup file `ns3_defaults.csv`:
+
+      cd ~/gits/ns3_testbed/ns3_programs/build
+      ./ns3_csma -s ns3_defaults.csv -c 5
+
+* Start the robots, providing setup file `example_keep_last_5.csv`:
+
+      sudo /bin/bash
+      cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+      ./testbed_runner -c 5 -i example_keep_last_5.csv -p
+
+* Allow the simulation to run for a few minutes, then stop the started programs.
+
+## Analysis
+Post-process `1_to_4_direct.csv`:
+
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py 1_to_4_csma.csv "1_to_4 csma", -m 3 -w 1_to_4_dcsma
+
+Latency point plot:
+
+![Latency point plot](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_csma_latency_points.png)
+
+Latency:
+
+![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_csma_latency.png)
+
+
 
