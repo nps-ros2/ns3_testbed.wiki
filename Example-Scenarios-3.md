@@ -117,9 +117,5 @@ Here are some captured timestamp values from the testbed capture, where:
       R1,R3,odometry,197,196,10,1488202447
       R1,R4,odometry,197,196,10,1489845058
       R1,R2,odometry,197,195,10,1498449865
-      R1,R2,odometry,198,1985090016
-      R1,R3,odometry,198,1985090016
-      R1,R4,odometry,198,1985090016
-      R1,R5,odometry,198,1985090016
 
 Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
