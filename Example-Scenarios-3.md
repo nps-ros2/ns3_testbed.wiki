@@ -55,8 +55,8 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
-# Wifi Testbed and Wireshark Measurements
-## Testbed
+# Wifi Testbed and Wireshark and Testbed Measurements
+## Testbed Graphs
 We post-process `1_to_4.csv` to obtain graphs:
 
       cd ~/gits/ns3_testbed/testbed_monitor
@@ -72,8 +72,8 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_1_meter_latency.png)
 
-## Wireshark
-Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  What is significant here is that all timestamps have a variance of about 0.04 ms.
+## Wireshark Measurements
+Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  We do not have start times for calculating latency.
 
     No.     Time           Source        Destination        Protocol Length Info
         808 10.043423218   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
@@ -93,8 +93,9 @@ Here are seconds 10 and 11 of captured data.  Times are the time the packets cam
         822 11.543450768   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
         823 11.543459791   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
 
-Although we do not have start times for calculating for latency, we do see that all timestamps have a variance of about 0.004 ms.
+What is significant here is that a set of four messages reach their destination addresses over a period of about 40 microseconds.  This suggests that the message is broadcast to all four listeners at once.
 
+## Testbed Measurements
 Here are some timestamp values taken from the Testbed timestamp log, where:
 
 * Transmit lines contain: from, to, subscription, tx_count, timestamp
