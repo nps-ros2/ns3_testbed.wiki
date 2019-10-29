@@ -1,7 +1,14 @@
-# Infrastructure vs. Wireshark using Wifi
-This section examines latency captured using our testbed infrastructure and variance observed in Wireshark timestamps.
+This section examines latency reported by the Testbed and compares it against other metrics.
 
-## Setup
+Contents:
+
+* Setup
+* Wifi testbed and Wireshark measurements
+* Direct testbed measurements without Wifi
+
+Question: Does measured testbed latency make sense?
+
+# Setup
 Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 
 `example_keep_last_5.csv`:
@@ -14,7 +21,7 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-5,odometry,keep_last,5,best_effort,volatile,,
 
-`ns3_defaults.csv`:
+`ns3_defaults.csv` for Wifi mobility:
 
     mobility,,,
     Node,X,Y,Walks
@@ -48,8 +55,8 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
 
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
-## Analysis
-### Testbed
+# Wifi Testbed and Wireshark Measurements
+## Testbed
 We post-process `1_to_4.csv` to obtain graphs:
 
       cd ~/gits/ns3_testbed/testbed_monitor
@@ -65,8 +72,8 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_1_meter_latency.png)
 
-### Wireshark
-Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  What is significant here is that all timestamps have a variance of about 0.004 ms.
+## Wireshark
+Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  What is significant here is that all timestamps have a variance of about 0.04 ms.
 
     No.     Time           Source        Destination        Protocol Length Info
         808 10.043423218   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
@@ -86,12 +93,12 @@ Here are seconds 10 and 11 of captured data.  Times are the time the packets cam
         822 11.543450768   10.0.0.1      10.0.0.10          RTPS     130    INFO_TS, DATA
         823 11.543459791   10.0.0.1      10.0.0.4           RTPS     130    INFO_TS, DATA
 
-Although we do not have a point of reference for latency, we do see that all timestamps have a variance of about 0.004 ms.
+Although we do not have start times for calculating for latency, we do see that all timestamps have a variance of about 0.004 ms.
 
-Here are some captured timestamp values from the testbed capture, where:
+Here are some timestamp values taken from the Testbed timestamp log, where:
 
-* 5-column transmit lines are: from, to, subscription, tx_count, timestamp
-* 7-column receive lines are: from, to, subscription, tx_count, rx_count, size, timestamp
+* Transmit lines contain: from, to, subscription, tx_count, timestamp
+* Receive lines contain: from, to, subscription, tx_count, rx_count, size, timestamp
 
       R1,R2,odometry,195,0485073460
       R1,R3,odometry,195,0485073460
@@ -118,9 +125,9 @@ Here are some captured timestamp values from the testbed capture, where:
       R1,R4,odometry,197,196,10,1489845058
       R1,R2,odometry,197,195,10,1498449865
 
-Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
+Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  For odometry transmit number 195, receive times are 1.63 ms, 3.18 ms, 4.83 ms, and 10.20 ms.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
 
-# Infrastructure Performance Without ns-3
+# Direct Infrastructure Performance Without ns-3
 Here we examine our testbed performance without network namespaces or ns-3.  We keep robots within the host network by not setting the network namespaces for the robot processes.
 ## Run
 
@@ -140,7 +147,7 @@ Here we examine our testbed performance without network namespaces or ns-3.  We 
 Post-process `1_to_4_direct.csv`:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py 1_to_4_direct.csv "1_to_4 1 meter spacing", -m 30 -w 1_to_4_direct
+    ./plot_analytics.py 1_to_4_direct.csv "1_to_4 direct", -m 5 -w 1_to_4_direct
 
 Latency point plot:
 
