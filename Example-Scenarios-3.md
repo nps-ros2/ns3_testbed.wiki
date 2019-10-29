@@ -8,7 +8,9 @@ Contents:
 * Direct measurements without Wifi but with ns-3
 * Direct testbed measurements without Wifi
 
-Question: Why does Wireshark suggest microsecond latency while the testbed suggests millisecond latency?  What is causing this latency?  Why is Wifi latency so great and so sporadic?
+Comments:
+
+From Wireshark analysis, it looks like packets are broadcast and are not repeatedly transmitted point-to-point as the testbed suggests.  Why does Wireshark show microsecond latency while the testbed shows millisecond latency?  What is causing this latency?  Why is Wifi latency so great and so sporadic?
 
 # Setup
 Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
@@ -186,7 +188,7 @@ Here we examine our testbed performance with ns-3 in wired CSMA mode.
 Post-process `1_to_4_direct.csv`:
 
     cd ~/gits/ns3_testbed/testbed_monitor
-    ./plot_analytics.py 1_to_4_csma.csv "1_to_4 csma", -m 3 -w 1_to_4_dcsma
+    ./plot_analytics.py 1_to_4_csma.csv "1_to_4 csma", -m 3 -w 1_to_4_csma
 
 Latency point plot:
 
