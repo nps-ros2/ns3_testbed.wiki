@@ -1,4 +1,4 @@
-This section examines latency reported by the Testbed and compares it against other metrics.
+This page examines latency reported by the Testbed and compares it against data captured by Wireshark.
 
 Contents:
 
