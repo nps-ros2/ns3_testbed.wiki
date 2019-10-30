@@ -10,7 +10,7 @@ Contents:
 
 Comments:
 
-From Wireshark analysis, it looks like packets are broadcast and are not repeatedly transmitted point-to-point as the testbed suggests.  Why does Wireshark show microsecond latency while the testbed shows millisecond latency?  What is causing this latency?  Why is Wifi latency so great and so sporadic?
+From Wireshark analysis, it looks like packets are broadcast and are not repeatedly transmitted point-to-point as the testbed results suggest.  Why does Wireshark show microsecond latency while the testbed shows millisecond latency?  What is causing this latency?
 
 # Setup
 Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
@@ -198,7 +198,7 @@ Latency:
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_csma_latency.png)
 
 # Reversed Flow
-This section describes latency when flows are reversed: 4 robots communicate to 1 robot using Wifi.
+This section describes latency when flows are reversed: 4 robots communicate to 1 robot using Wifi.  These results seem consistent with what is expected.
 
 ## Transmit Simultaneously
 Four robots attempt to transmit at the same time, showing that collisions cause staggered latency:
