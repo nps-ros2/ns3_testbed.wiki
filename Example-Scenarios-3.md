@@ -82,7 +82,7 @@ Latency:
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_1_meter_latency.png)
 
 ## Wireshark Measurements
-Here are seconds 10 and 11 of captured data.  Times are the time the packets came into Wireshark.  We do not have start times for calculating latency.
+Here are seconds 10 and 11 of captured data.  Times are the time the packets come into Wireshark.  We do not have start times for calculating latency.
 
     No.     Time           Source        Destination        Protocol Length Info
         808 10.043423218   10.0.0.1      10.0.0.13          RTPS     130    INFO_TS, DATA
@@ -131,7 +131,7 @@ Note that the transmit time is the same, while the receive times progressively l
 
 Measurements are similar when the pipe logger is disabled and stdout is used instead, indicating that the pipe logger is not interfering with timing.
 
-# Direct Without Wifi and Without ns-3
+# Without Wifi and Without ns-3
 Here we examine our testbed performance without network namespaces or ns-3.  We keep robots within the host network by not setting the network namespaces for the robot processes.
 ## Run
 
@@ -161,7 +161,7 @@ Latency:
 
 ![Latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/1_to_4_direct_latency.png)
 
-# Direct Without Wifi but With Wired ns-3
+# Without Wifi and with ns-3 in CSMA mode
 Here we examine our testbed performance with ns-3 in wired CSMA mode.
 ## Run
 
