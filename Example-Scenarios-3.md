@@ -105,32 +105,26 @@ Here are some timestamp values taken from the Testbed timestamp log, where:
 * Transmit lines contain: from, to, subscription, tx_count, timestamp
 * Receive lines contain: from, to, subscription, tx_count, rx_count, size, timestamp
 
-      R1,R2,odometry,195,0485073460
-      R1,R3,odometry,195,0485073460
-      R1,R4,odometry,195,0485073460
-      R1,R5,odometry,195,0485073460
-      R1,R5,odometry,195,194,10,0486705229
-      R1,R3,odometry,195,194,10,0488254488
-      R1,R4,odometry,195,194,10,0489900937
-      R1,R2,odometry,195,193,10,0495269448
-      R1,R2,odometry,196,0985071086
-      R1,R3,odometry,196,0985071086
-      R1,R4,odometry,196,0985071086
-      R1,R5,odometry,196,0985071086
-      R1,R5,odometry,196,195,10,0986755694
-      R1,R3,odometry,196,195,10,0988223900
-      R1,R4,odometry,196,195,10,0989866143
-      R1,R2,odometry,196,194,10,0995894209
-      R1,R2,odometry,197,1485066749
-      R1,R3,odometry,197,1485066749
-      R1,R4,odometry,197,1485066749
-      R1,R5,odometry,197,1485066749
-      R1,R5,odometry,197,196,10,1486787709
-      R1,R3,odometry,197,196,10,1488202447
-      R1,R4,odometry,197,196,10,1489845058
-      R1,R2,odometry,197,195,10,1498449865
+      R1,R2,odometry,195,1572456550507227634
+      R1,R3,odometry,195,1572456550507227634
+      R1,R4,odometry,195,1572456550507227634
+      R1,R5,odometry,195,1572456550507227634
+      R1,R3,odometry,195,194,10,1572456550508610099
+      R1,R4,odometry,195,194,10,1572456550510463885
+      R1,R5,odometry,195,194,10,1572456550512080628
+      R1,R2,odometry,195,193,10,1572456550513262992
+      R1,R2,odometry,196,1572456551007223181
+      R1,R3,odometry,196,1572456551007223181
+      R1,R4,odometry,196,1572456551007223181
+      R1,R5,odometry,196,1572456551007223181
+      R1,R3,odometry,196,195,10,1572456551008754335
+      R1,R4,odometry,196,195,10,1572456551010446435
+      R1,R5,odometry,196,195,10,1572456551012089624
+      R1,R2,odometry,196,194,10,1572456551013336412
 
-Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  For odometry transmit number 195, receive times are 1.63 ms, 3.18 ms, 4.83 ms, and 10.20 ms.  Curiously, the fourth received item, R1 to R2, lags significantly behind.
+Note that the transmit time is the same, while the receive times progressively lag behind.  Transmit times are the same because the ROS2 publisher issues single publications for subscriptions.  Receipt times vary because ROS2 delivers data from source to destination individually.  For odometry transmit number 195, receive times are 1.38 ms, 2.24 ms, 4.85 ms, and 6.04 ms.
+
+Measurements are similar when the pipe logger is disabled and stdout is used instead, indicating that the pipe logger is not interfering with timing.
 
 # Direct Without Wifi and Without ns-3
 Here we examine our testbed performance without network namespaces or ns-3.  We keep robots within the host network by not setting the network namespaces for the robot processes.
