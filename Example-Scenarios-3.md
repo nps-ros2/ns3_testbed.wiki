@@ -169,7 +169,7 @@ Here we examine our testbed performance with ns-3 in wired CSMA mode.
 * Start the Testbed Monitor, specifying to write output to file `1_to_4_direct.csv`:
 
       cd ~/gits/ns3_testbed/testbed_monitor
-      ./testbed_monitor.py -o 1_to_4_direct.csv
+      ./testbed_monitor.py -o 1_to_4_csma.csv
 
 * Start the ns-3 CSMA simulator program, providing setup file `ns3_defaults.csv`:
 
