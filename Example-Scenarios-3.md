@@ -25,6 +25,8 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
     Node,Subscription,History,Depth,Reliability,Durability,,
     R2-5,odometry,keep_last,5,best_effort,volatile,,
 
+The QoS setting of `best_effort` means the recipient does not return an `Ack`.
+
 `ns3_defaults.csv` for Wifi mobility:
 
     mobility,,,
@@ -35,7 +37,10 @@ Setup consists of Robot R1 talking to robots R2, R3, R4, R5.
     R4,-1,0,false
     R5,0,-1,false
 
+The stationary mobility at 1 meter means all antennas are well within range.
+
 ## Run
+These steps run the scenario:
 
 * Start Wireshark:
 
