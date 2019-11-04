@@ -64,7 +64,7 @@ These steps run the scenario:
 
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
-# Wifi Testbed and Wireshark and Testbed Measurements
+# Wifi Testbed and Wireshark Measurements
 ## Testbed Graphs
 We post-process `1_to_4.csv` to obtain graphs:
 
