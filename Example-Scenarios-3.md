@@ -64,8 +64,8 @@ These steps run the scenario:
 
 * Allow the simulation to run for a few minutes, then stop the started programs.
 
-# Wifi Testbed and Wireshark Measurements
-## Testbed Graphs
+# Testbed and Wireshark Measurements using ns-3 Wifi
+## Testbed Measurements
 We post-process `1_to_4.csv` to obtain graphs:
 
       cd ~/gits/ns3_testbed/testbed_monitor
