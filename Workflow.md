@@ -69,4 +69,4 @@ The testbed runner starts the robots, each in its own thread and in its own netw
 Graph the latency from data captured in the output file by the Testbed GUI by running the `plot_latency.py` program.  Specify the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w]`), and the name of the graph (`<dataset name>`):
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py [-i <input file>] [-m <max latency>] [-w] <dataset name>
+    ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w] <dataset name>
