@@ -6,6 +6,8 @@ This demo shows setup and operations for performing network analysis using the N
 Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
 ## Install Network Namespaces and the Network Topology
 Install the network namespaces and network topology allowing robot network connectivity to be simulated on one machine, see [[Installing Network Namespaces and Network Topology]].
+## Install the ns3_testbed repository
+Install the ns3_testbed repository which contains support scripts and code, see Download in [[Home]].
 ## Install ns-3
 Download, customize, and build the ns-3 network simulator customized to indicate when ns-3 cannot keep up, see [[Installing Custom ns-3]].
 ## Make ns-3 visible
