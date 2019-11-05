@@ -10,7 +10,7 @@ Start the ns3-simulator with five nodes in range, one center node and four nodes
 
 Start the robots in root with one talker and four listeners with `best_effort` QoS:
 
-   sudo /bin/bash
-   cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    sudo /bin/bash
+    cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
     ./testbed_runner -c 5 -i example_keep_last_5.csv -n -p
 
