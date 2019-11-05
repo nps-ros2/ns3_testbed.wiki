@@ -2,7 +2,7 @@ Network namespaces allow multiple separate Wifi networks to exist on one system.
 
 Install network namespaces and their virtual network devices by running the `nns_setup.py` script as root:
 
-    cd ~/gits/ns3_gazebo/scripts
+    cd ~/gits/ns3_testbed/scripts
     sudo ./nns_setup.py setup
 
 Network namespaces are named `nns1`, `nns2`, ... `nns30`.  The IP for each is 10.0.0.1, 10.0.0.4, etc, respectively.  The default number of namespaces created is 30.  The maximum is 84, which could be increased by changing the netmask.  To uninstall, type `sudo ./nns_setup.py teardown` or reboot.
