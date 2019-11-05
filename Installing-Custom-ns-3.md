@@ -1,5 +1,24 @@
-# Install Custom ns-3
 We use the ns-3 Network Simulator to simulate Wifi communication between network namespaces.  Your robots will run within these network namespaces.
+
+# Install ns-3.30.1
+
+* Download zipped `ns-allinone-3.30.1` files from https://www.nsnam.org/releases/ns-3-30/download to `~/repos` and extract.
+* Build ns-3.30.1:
+
+      cd ~/repos/ns-allinone-3.30.1
+      ./build.py
+
+* Make ns-3 visible
+
+  Set library and path variables so your environment can find ns-3. Put this in your `~/.bashrc` file:
+
+      # ns-3-custom compatibility
+      export LD_LIBRARY_PATH=~/repos/ns-allinone-3.30.1/ns-3.30.1/build/lib:$LD_LIBRARY_PATH
+      export PATH=$HOME/repos/ns-allinone-3.30.1/ns-3.30.1/build/src/fd-net-device:$HOME/repos/ns-allinone-3.30.1/ns-3.30.1/build/src/tap-bridge:$PATH
+
+
+# Install Custom ns-3.29 (old)
+This is old.  Use newer ns-3 instead.  This is retained because it shows how to customize ns-3 for warnings when ns-3 cannot keep up.
 
 * Download ns-3.29 into `~/repos` using Mercurial (hg):
 
@@ -21,8 +40,16 @@ We use the ns-3 Network Simulator to simulate Wifi communication between network
       cp ~/gits/ns3_testbed/ns3_programs/ns_3_29_warn_mods/realtime-simulator-impl.cc ~/repos/ns-3-custom/ns-3.29/src/core/model
       cp ~/gits/ns3_testbed/ns3_programs/ns_3_29_warn_mods/realtime-simulator-impl.h ~/repos/ns-3-custom/ns-3.29/src/core/model
 
-* Now configure and build the custom ns-3 using the ns-3 `waf` build tool:
+* Configure and build the custom ns-3 using the ns-3 `waf` build tool:
 
       cd ~/repos/ns-3-custom/ns-3.29
       ./waf configure --enable-sudo
       ./waf build
+
+* Make ns-3 visible
+
+  Set library and path variables so your environment can find ns-3. Put this in your `~/.bashrc` file:
+
+      # ns-3-custom compatibility
+      export LD_LIBRARY_PATH=~/repos/ns-3-custom/ns-3.29/build/lib:$LD_LIBRARY_PATH
+      export PATH=$HOME/repos/ns-3-custom/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-custom/ns-3.29/build/src/tap-bridge:$PATH
