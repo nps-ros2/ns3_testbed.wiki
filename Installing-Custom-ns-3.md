@@ -18,8 +18,8 @@ We use the ns-3 Network Simulator to simulate Wifi communication between network
 
 * Customize our new ns-3 copy to warn instead of fail when ns-3 cannot keep up and accuracy jitter exceeds 100 ms.  Replace two files with files in the repository that have been modified to do this:
 
-      cp ~/gits/ns3_testbed/ns3_mobility/ns_3_29_warn_mode/realtime-simulator-impl.cc ~/repos/ns-3-custom/ns-3.29/src/core/model
-      cp ~/gits/ns3_testbed/ns3_mobility/ns_3_29_warn_mode/realtime-simulator-impl.h ~/repos/ns-3-custom/ns-3.29/src/core/model
+      cp ~/gits/ns3_testbed/ns3_testbed/ns_3_29_warn_mode/realtime-simulator-impl.cc ~/repos/ns-3-custom/ns-3.29/src/core/model
+      cp ~/gits/ns3_testbed/ns3_testbed/ns_3_29_warn_mode/realtime-simulator-impl.h ~/repos/ns-3-custom/ns-3.29/src/core/model
 
 * Now configure and build the custom ns-3 using the ns-3 `waf` build tool:
 
