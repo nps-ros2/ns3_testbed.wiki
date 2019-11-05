@@ -12,7 +12,7 @@ Start the robots in root with one talker and four listeners with `best_effort` Q
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner -c 5 -i example_keep_last_5.csv -n -p
+    ./testbed_runner -c 5 -i example_keep_last_5.csv -n -v
 
 Latency appears to vary.  Here is the same "configuration" on different days:
 
