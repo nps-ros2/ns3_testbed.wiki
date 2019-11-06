@@ -10,12 +10,6 @@ Install the ns3_testbed repository which contains support scripts and code, see 
 Install the network namespaces and network topology allowing robot network connectivity to be simulated on one machine, see [[Installing Network Namespaces and Network Topology]].
 ## Install ns-3
 Download, customize, and build the ns-3 network simulator customized to indicate when ns-3 cannot keep up, see [[Installing Custom ns-3]].
-## Make ns-3 visible
-Set library and path variables so your environment can find ns-3.  Put this in your `~/.bashrc` file:
-
-    # ns-3-custom compatibility
-    export LD_LIBRARY_PATH=~/repos/ns-3-custom/ns-3.29/build/lib:$LD_LIBRARY_PATH
-    export PATH=$HOME/repos/ns-3-custom/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-custom/ns-3.29/build/src/tap-bridge:$PATH
 
 ## Build the ns-3 Network Simulator programs
 Build the network simulator programs.  For example the `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
