@@ -31,3 +31,7 @@ Here is the robot configuration on 11/5:
 Here is the robot configuration on 11/5 with ns-3 upgraded to v3.30.1:
 
 ![new ns3 latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/new_ns3_latency.png)
+
+Here is the same plot as above but with ns-3 running CSMA Wired for the last few minutes:
+
+![new ns3 latency plus](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/new_ns3_plus_latency.png)
