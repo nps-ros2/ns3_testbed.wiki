@@ -35,3 +35,7 @@ Here is the robot configuration on 11/5 with ns-3 upgraded to v3.30.1:
 Here is the same plot as above but with ns-3 running CSMA Wired for the last few minutes:
 
 ![new ns3 latency plus](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/new_ns3_plus_latency.png)
+
+Here is the latency point plot after running for about 20 hours.  Points for CSMA Wired are included, then Wifi was resumed.  Note that over time, some listeners stopped working.  R1 to R3 and R1 to R5 stopped and resumed twice.
+
+![new ns3 latency long](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/new_ns3_long_latency_points.png)
