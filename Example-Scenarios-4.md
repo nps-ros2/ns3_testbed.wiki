@@ -39,3 +39,11 @@ Here is the same plot as above but with ns-3 running CSMA Wired for the last few
 Here is the latency point plot after running for about 20 hours.  Points for CSMA Wired are included, then Wifi was resumed.  Note that over time, some listeners stopped working.  R1 to R3 and R1 to R5 stopped and resumed twice.
 
 ![new ns3 latency long](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/new_ns3_long_latency_points.png)
+
+Here is the latency point plot measured the next day:
+
+![new ns3 latency point plot later](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/latency_191107_latency_points.png)
+
+and its associated averaged graph:
+
+![new ns3 latency plot later](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/latency_191107_latency.png)
