@@ -1,0 +1,5 @@
+In [[Example Scenarios 4]] we examined inconsistency in latency.  Here we show 802.11 management and control, https://wiki.wireshark.org/Wi-Fi and https://wiki.wireshark.org/CaptureSetup/WLAN.
+
+The "Capture All" feature in ns-3 shows that 802.11 ack packets are returned when a packet is received.  This happens in the MAC layer below IP, and is not captured in the default Wireshark configuration.  When the sender does not receive an 802.11 ack, it retransmits.  This happens 8 times, then gives up.  When the sender receives an ack, which happens on the first try, if it happens, the sender moves on.  This explains why there is typically either a 2 ms delay or a 16 ms delay.  After reboot, I have observed a 2 ms delay on the first transmit, then a 16 ms delay on the second, third, and fourth transmits.  I have observed a 2 ms delay on 2 transmits and a 16 ms delay on 2 transmits.  After adding network ports and restarting the ns-3 program, I have observed a 2 ms delay on all 4 transmits, which is what we expected in the first place.
+
+The problem is that 802.11 ack data is not being sent back.  The amount of failure seems to be effected by network device settings.
