@@ -1,13 +1,15 @@
-In [[Example Scenarios 4]] we examined inconsistency in latency.  Here we show that our latency is impacted by 802.11 management and control, https://wiki.wireshark.org/Wi-Fi and https://wiki.wireshark.org/CaptureSetup/WLAN.
+In [[Example Scenarios 4]] we examined inconsistency in latency.  Here we show that our latency is impacted by 802.11 management and control.  Specifically, when an 802.11 package is transmitted, the sender must receive an 802.11 ACK or the package will be considered lost.
+
+We can observe  802.11 MAC packets by capturing all ns-3 packets.  We cannot observe 802.11 MAC packets using Wireshark.  Here are some Wirshark Wifi links: https://wiki.wireshark.org/Wi-Fi and https://wiki.wireshark.org/CaptureSetup/WLAN.
 
 # Examining 802.11 ACK
-The "Capture All" feature in ns-3 shows that 802.11 ack packets are returned when a packet is received.  This happens in the MAC layer below IP, and is not captured in the default Wireshark configuration.  When the sender does not receive an 802.11 ack, it retransmits.  This happens 8 times, then gives up.  When the sender receives an ack, which happens on the first try, if it happens, the sender moves on.  This explains why there is typically either a 2 ms delay or a 16 ms delay.  After reboot, I have observed a 2 ms delay on the first transmit, then a 16 ms delay on the second, third, and fourth transmits.  I have observed a 2 ms delay on 2 transmits and a 16 ms delay on 2 transmits.  After adding network ports and restarting the ns-3 program, I have observed a 2 ms delay on all 4 transmits, which is what we expected in the first place.
+The "Capture All" feature in ns-3 shows that 802.11 ack packets are returned when a packet is received.  This happens in the MAC layer below IP, and is not captured by Wireshark.  When the sender does not receive an 802.11 ack, it retransmits.  This happens 8 times, then gives up.  When the sender receives an ack, the transmission is considered received.  This explains why there is typically either a 2 ms delay (802.11 ack came back) or a 16 ms delay (8 transmits were sent).  This behavior can be manipulated by adjusting the number of Tap devices.  When there are only five Tap devices, I have observed a 2 ms delay on the first transmit, then a 16 ms delay on the second, third, and fourth transmits.  When there are more Tap devices, I have observed a 2 ms delay on two transmits and a 16 ms delay on the other two transmits.  After adding network ports and restarting the ns-3 program, I have observed a 2 ms delay on all four transmits, which is what we expected in the first place.
 
-The problem is that 802.11 ack data is not being sent back.  The amount of failure seems to be affected by network device settings.  Here is an example capture of latency where more network devices are added (increased from 5 to 13) during the capture:
+The problem is that 802.11 ack packets are not being sent back.  Whether 802.11 ack packets are sent seems to depend on the number of network Tap devices configured for the system.  Here is an example capture of latency where more network Tap devices are added (increased from 5 to 13) during the capture:
 
 ![latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191126_latency.png)
 
-Here are example ns-3 pcap capture times at R1, where time is in seconds:
+Here are some latency values, in seconds, captured at R1 using ns-3.  These values correspond to timing at the right of the graph:
 
     .003311 (R5)
     .003527
@@ -27,9 +29,7 @@ Here are example ns-3 pcap capture times at R1, where time is in seconds:
     .011610 (R2)
     .011698 ack
 
-Capture times at R2 are all 44 microseconds later except the final ack, whose receipt time, .011670, happens before its transmit time, .011698, which is impossible.  The final ack receipt time for R3, R4, and R5 is equal to the ack transmit time at R1, .011698.
-
-What is happening is that packets are transmitted eight times, incurring an eight-transmission delay, or are transmitted once, satisfied by an 802.11 ack.
+Latency values for R2 are the same as those for R1 except their values are 44 microseconds longer and except for the final ack timing, which does not make sense.  For R1, the final ack, .011670, happens before its transmit time, .011698, which is impossible.  For R3, R4, and R5, the final ack time is the same as the ack transmit time at R1, .011698.
 
 # Sim time vs Wall time
 After restoring our network back to 5 network devices, where we do not see 802.11 ack responses and we see everything being transmitted 8 times, we compare sim time performance vs. wall time performance.  Here is the plot:
