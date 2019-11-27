@@ -9,7 +9,7 @@ The problem is that 802.11 ack packets are not being sent back.  Whether 802.11 
 
 ![latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191126_latency.png)
 
-Here are some latency values, in seconds, captured at R1 using ns-3.  These values correspond to timing at the right of the graph:
+Here are example latency values, in seconds, captured at R1 using ns-3.  These values correspond to timing at the right of the graph:
 
     .003311 (R5)
     .003527
@@ -36,4 +36,4 @@ After restoring our network back to 5 network devices, where we do not see 802.1
 
 ![simtime latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191126b_latency.png)
 
-The left side is timing with running ns-3 in simulation time.  The right side is timing with ns-3 synchronized to wall time.  Every 0.5 seconds wall-time, the ROS2 thread issues a DDS transmit from R1 to R2, R3, R4, and R5.  In simulation time, you see that ns-3 simulates the 48 ms of wall-time activity in about 17 ms.  ns-3 pcap inspection verifies that in both sim time and wall time, packets are being resent 8 times and no 802.11 ack responses are being sent.  The results of this plot show that running ns-3 in sim time does not make the 802.11 ack responses show up.  So far, the only control identified for making 802.11 ack responses show up is adding more network devices.
+The left side is timing with running ns-3 in simulation time.  The right side is timing with ns-3 synchronized to wall time.  Every 0.5 seconds wall-time, the ROS2 thread issues a DDS transmit from R1 to R2, R3, R4, and R5.  In simulation time, you see that ns-3 simulates the 48 ms of wall-time activity in about 17 ms.  ns-3 pcap inspection verifies that in both sim time and wall time, packets are being resent 8 times and no 802.11 ack responses are being sent.  Given this plot, it is evident that running ns-3 in sim time does not make the 802.11 ack responses show up.  So far, the only control identified for making 802.11 ack responses show up is adding more network devices.
