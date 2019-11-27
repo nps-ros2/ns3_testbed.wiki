@@ -64,4 +64,4 @@ The right side of the plot above shows timing when the system is reconfigured to
 * We can work around this by adding network devices to the OS.
 
 # Comments
-* Ad hoc Wifi and DDS both try to manage dynamic network configuration, resulting in network traffic that burdens any existing load.  I might recommend they are not used together.
+* Ad hoc Wifi and DDS both try to manage dynamic network configuration, resulting in network traffic that burdens any existing load.  I might recommend that they are not used together.
