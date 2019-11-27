@@ -37,3 +37,23 @@ After restoring our network back to 5 network devices, where we do not see 802.1
 ![simtime latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191126b_latency.png)
 
 The left side is timing with running ns-3 in simulation time.  The right side is timing with ns-3 synchronized to wall time.  Every 0.5 seconds wall-time, the ROS2 thread issues a DDS transmit from R1 to R2, R3, R4, and R5.  In simulation time, you see that ns-3 simulates the 48 ms of wall-time activity in about 17 ms.  ns-3 pcap inspection verifies that in both sim time and wall time, packets are being resent 8 times and no 802.11 ack responses are being sent.  Given this plot, it is evident that running ns-3 in sim time does not make the 802.11 ack responses show up.  So far, the only control identified for making 802.11 ack responses show up is adding more network devices.
+
+# Remove the ACK
+Above, we identified:
+
+* Receiving Wifi nodes may or may not return an 802.11 ack response.
+* The message is transmitted eight times when the 802.11 ack is not received.
+* Adding network devices to the OS helps nodes respond with 802.11 ack.
+
+Here we examine performance when the retry count is 0.  Specifically, we set the maximum number of retransmission attempts for RTS and DATA packets to 0.  Using ns-3 file `~/repos/ns-allinone-3.30.1/ns-3.30.1/src/wifi/examples/wifi-manager-example.cc` as an example, we add this configuration to our ns-3 program:
+
+    ns3::Config::SetDefault ("ns3::WifiRemoteStationManager::MaxSlrc", ns3::UintegerValue (0));
+    ns3::Config::SetDefault ("ns3::WifiRemoteStationManager::MaxSsrc", ns3::UintegerValue (0));
+
+The left side of this plot shows the results:
+
+![no ack latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191127b_latency.png)
+
+A pcap analysis of ns-3 traffic shows that no 802.11 ack packets are sent.
+
+The right side of the plot above shows timing when the system is reconfigured to send 802.11 ack signals.  Latency increases in response to the 802.11 ack packets being sent.
