@@ -36,7 +36,7 @@ After restoring our network back to 5 network devices, where we do not see 802.1
 
 ![simtime latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191126b_latency.png)
 
-The left side is timing with running ns-3 in simulation time.  The right side is timing with ns-3 synchronized to wall time.  Every 0.5 seconds wall-time, the ROS2 thread issues a DDS transmit from R1 to R2, R3, R4, and R5.  In simulation time, you see that ns-3 simulates the 48 ms of wall-time activity in about 17 ms.  ns-3 pcap inspection verifies that in both sim time and wall time, packets are being resent 8 times and no 802.11 ack responses are being sent.  Given this plot, it is evident that running ns-3 in sim time does not make the 802.11 ack responses show up.  So far, the only control identified for making 802.11 ack responses show up is adding more network devices.
+The left side is timing with running ns-3 in simulation time.  The right side is timing with ns-3 synchronized to wall time.  Every 0.5 seconds wall-time, the ROS2 thread issues a DDS transmit from R1 to R2, R3, R4, and R5.  In simulation time, ns-3 simulates the 48 ms of wall-time activity in about 17 ms.  ns-3 pcap inspection verifies that in both sim time and wall time, packets are being resent 8 times and no 802.11 ack responses are being sent.  Given this plot, it is evident that running ns-3 in sim time does not make the 802.11 ack responses show up.  802.11 ack responses show up by adding more network devices.
 
 # Remove the ACK
 Above, we identified:
@@ -57,3 +57,11 @@ The left side of this plot shows the result of removing retries:
 A pcap analysis of ns-3 traffic shows that no 802.11 ack packets are sent.
 
 The right side of the plot above shows timing when the system is reconfigured to enable retries and to send 802.11 ack signals.  Latency increases in response to the 802.11 ack packets being sent.
+
+# Conclusions
+
+* There may be a timing bug in how ns-3 manages 802.11 ack responses, which we might want to report.
+* We can work around this by adding network devices to the OS.
+
+# Comments
+* Ad hoc Wifi and DDS both try to manage dynamic network configuration, resulting in network traffic that burdens any existing load.  I might recommend they are not used together.
