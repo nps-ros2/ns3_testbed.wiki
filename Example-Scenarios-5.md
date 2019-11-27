@@ -43,17 +43,17 @@ Above, we identified:
 
 * Receiving Wifi nodes may or may not return an 802.11 ack response.
 * The message is transmitted eight times when the 802.11 ack is not received.
-* Adding network devices to the OS helps nodes respond with 802.11 ack.
+* Adding network devices to the OS helps nodes respond with 802.11 ack, reason not identified.
 
-Here we examine performance when the retry count is 0.  Specifically, we set the maximum number of retransmission attempts for RTS and DATA packets to 0.  Using ns-3 file `~/repos/ns-allinone-3.30.1/ns-3.30.1/src/wifi/examples/wifi-manager-example.cc` as an example, we add this configuration to our ns-3 program:
+Now we examine performance when the retry count is 0.  Specifically, we set the maximum number of retransmission attempts for RTS and DATA packets to 0.  Using ns-3 file `~/repos/ns-allinone-3.30.1/ns-3.30.1/src/wifi/examples/wifi-manager-example.cc` as an example, we add this configuration to our ns-3 program:
 
     ns3::Config::SetDefault ("ns3::WifiRemoteStationManager::MaxSlrc", ns3::UintegerValue (0));
     ns3::Config::SetDefault ("ns3::WifiRemoteStationManager::MaxSsrc", ns3::UintegerValue (0));
 
-The left side of this plot shows the results:
+The left side of this plot shows the result of removing retries:
 
 ![no ack latency](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/plots/z191127b_latency.png)
 
 A pcap analysis of ns-3 traffic shows that no 802.11 ack packets are sent.
 
-The right side of the plot above shows timing when the system is reconfigured to send 802.11 ack signals.  Latency increases in response to the 802.11 ack packets being sent.
+The right side of the plot above shows timing when the system is reconfigured to enable retries and to send 802.11 ack signals.  Latency increases in response to the 802.11 ack packets being sent.
