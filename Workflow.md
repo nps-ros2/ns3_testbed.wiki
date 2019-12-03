@@ -59,6 +59,8 @@ Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or ca
     cd ~/gits/ns3_testbed/py_plot
     ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
 
+Details about network information used for plotting graph latency are available in [[calculating latency]]
+
 # Options
 ## Start Wireshark
 Although not required, it may be useful to start Wireshark to see the real-time network load on the various Tap devices:
@@ -66,7 +68,9 @@ Although not required, it may be useful to start Wireshark to see the real-time 
     sudo wireshark
 
 ## Start the Testbed Monitor
-A testbed monitor GUI is available for showing a table of network flows in real time.  It requires that the `testbed_runner` program be running in pipe (`-p`) mode in order to receive information about network flows.  Start the testbed monitor GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed Monitor]]:
+A testbed monitor GUI is available for showing a table of network flows in real time.  It requires that the `testbed_runner` program be running in pipe (`-p`) mode in order to receive information about network flows.  Start the testbed monitor GUI in its own command window, selecting the filename to output to (`[-o <output file>]`):
 
     cd  ~/gits/ns3_testbed/testbed_monitor
     ./testbed_monitor.py [-o <output file>]
+
+Stop the testbed monitor by closing the GUI window and then pressing `Ctrl-C` in the window it was launched from.  It is good to have the testbed monitor running before running the robots because the robots will block if the named Linux pipe, which the testbed GUI drains, fills up. Also, this allows the output file to capture all packets.  When working smoothly, latency variance in the GUI table will stabilize and the message index will increment at a consistent rate.
