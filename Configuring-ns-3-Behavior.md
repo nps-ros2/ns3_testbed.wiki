@@ -1,4 +1,4 @@
-ns-3 testbed programs exist in the `~/gits/ns3_testbed/ns3_programs` directory.  Currently, `ns3_mobility` and ns3_csma` are available.
+ns-3 testbed programs exist in the `~/gits/ns3_testbed/ns3_programs` directory.  Currently, `ns3_mobility` and `ns3_csma` are available.
 
 # Configuration
 ns-3 testbed programs take the following parameters:
@@ -25,7 +25,7 @@ where:
 * Column `Walks` sets whether the robot is stationary or uses ns-3's random walk mobility model.
 
 # `ns3_mobility`
-The `ns3_mobility` program models a Wifi ad hoc network: https://www.nsnam.org/docs/models/html/wifi.html.  Also see wifi-module-doc-5.pdf.  Here is the Wifi section of code in `ns3_mobility.cpp`:
+The `ns3_mobility` program models a Wifi ad hoc network: https://www.nsnam.org/docs/models/html/wifi.html.  Here is the Wifi section of code in `ns3_mobility.cpp`:
 
     // Wifi settings
     ns3::WifiHelper wifi;
@@ -36,9 +36,6 @@ The `ns3_mobility` program models a Wifi ad hoc network: https://www.nsnam.org/d
     // physical layer
     ns3::YansWifiChannelHelper wifiChannel(ns3::YansWifiChannelHelper::Default());
     ns3::YansWifiPhyHelper wifiPhy(ns3::YansWifiPhyHelper::Default());
-    float p=16.0206; // default
-    wifiPhy.Set("TxPowerStart", ns3::DoubleValue(p));
-    wifiPhy.Set("TxPowerEnd", ns3::DoubleValue(p));
     wifiPhy.SetChannel(wifiChannel.Create());
   
     // ad-hoc Wifi network
