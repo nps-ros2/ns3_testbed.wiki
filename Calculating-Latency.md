@@ -16,4 +16,4 @@ Internally, network metadata is managed as follows:
 
 * All transmitted data is timestamped before it is sent.
 * Latency is calculated for all received data by subtracting receipt time from transmit time.
-* When robots receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
+* When robots send data, they also send information receive data, they send a receipt event to a named Linux pipe.  This event includes the robot name, subscription name, data size, and latency.  The pipe is locked when writing to it to avoid collisions.
