@@ -54,10 +54,10 @@ For example to run 5 nodes in their own network namespace in verbose mode for sc
     ./testbed_runner -n -v -c 5 -i example_keep_last_5.csv > example_out
 
 ## Plot Results
-Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or captured by the testbed GUI) by running the `plot_latency.py` program.  Specify the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w]`), and the name of the graph (`<dataset name>`):
+Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or captured by the testbed GUI) by running the `plot_latency.py` program.  Specify the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w <filename prefix>]`), and the name of the graph (`<dataset name>`):
 
     cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w] <dataset name>
+    ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
 
 # Options
 ## Start Wireshark
