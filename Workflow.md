@@ -59,7 +59,7 @@ Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or ca
     cd ~/gits/ns3_testbed/py_plot
     ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
 
-Details about network information used for plotting graph latency are available in [[calculating latency]]
+Details about network information used for plotting graph latency are available in [[Calculating Latency]]
 
 # Options
 ## Start Wireshark
