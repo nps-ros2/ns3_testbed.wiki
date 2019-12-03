@@ -12,13 +12,15 @@ Install the network namespaces and network topology allowing robot network conne
 Download and build the ns-3 network simulator, see [[Installing ns-3]].
 
 ## Build the ns-3 Network Simulator programs
-Build the network simulator programs.  For example the `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
+Build the network simulator programs that flow network data between robots:
 
     cd ~/gits/ns3_testbed/ns3_programs
     mkdir build
     cd build
     cmake ..
     make
+
+These programs flow network traffic between robots.  For example, the `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
 
 ## Configure ns-3 Behavior
 Configure the mobility model and other ns-3 network simulator attributes, see [[Configuring ns-3 behavior]].
