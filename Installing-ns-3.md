@@ -1,4 +1,4 @@
-We use the ns-3 Network Simulator to simulate Wifi communication between network namespaces.  Your robots will run within these network namespaces.
+We use the ns-3 Network Simulator to flow network communication between robots.  Specifically, we run robots within network namespaces and have the network simulator program flow network data between Tap devices within these network namespaces.
 
 # Install ns-3.30.1
 
@@ -18,7 +18,7 @@ We use the ns-3 Network Simulator to simulate Wifi communication between network
 
 
 # Install Custom ns-3.29 (old)
-This is old.  Use newer ns-3 instead.  This is retained because it shows how to customize ns-3 for warnings when ns-3 cannot keep up.
+This is old.  Use newer ns-3 instead.  We keep this around because it shows how to customize ns-3 so it can print warnings when ns-3 cannot keep up.
 
 * Download ns-3.29 into `~/repos` using Mercurial (hg):
 
