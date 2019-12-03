@@ -20,18 +20,18 @@ Build the network simulator programs that flow network data between robots:
     cmake ..
     make
 
-These programs flow network traffic between robots.  For example, the `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
+These programs flow network traffic between robots.  The `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.  The `ns3_csma` program flows network traffic between robot nodes based on a wired network model.
 
 ## Configure ns-3 Behavior
-Configure the mobility model and other ns-3 network simulator attributes, see [[Configuring ns-3 behavior]].
+Configure the robot's antenna mobility model, see [[Configuring ns-3 behavior]].
 
 ## Build the Testbed Runner
-Build the C++ program that runs the ROS2 nodes:
+Build the C++ program that runs the ROS2 robot nodes:
 
     cd ~/gits/ns3_testbed/cpp_testbed_runner
     colcon build
 
-This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy scenario file `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.
+This will create program `testbed_runner` at `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner/testbed_runner` and will also copy some scenario files including `example1.csv` from `~/gits/ns3_testbed/csv_setup` to `~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner`.
 
 ## Design your Robot Scenario
 If you want to design your own robot scenario instead of using the default of `example1.csv`, see [[Designing your Robot Scenario]].
