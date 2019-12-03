@@ -1,11 +1,11 @@
-Network namespaces allow multiple separate Wifi networks to exist on one system.
+Network namespaces allow multiple separate networks to exist on one system.
 
 Install network namespaces and their virtual network devices by running the `nns_setup.py` script as root:
 
     cd ~/gits/ns3_testbed/scripts
     sudo ./nns_setup.py setup
 
-Network namespaces are named `nns1`, `nns2`, ... `nns30`.  The IP for each is 10.0.0.1, 10.0.0.4, etc, respectively.  The default number of namespaces created is 30.  The maximum is 84, which could be increased by changing the netmask.  To uninstall, type `sudo ./nns_setup.py teardown` or reboot.
+Network namespaces are named `nns1`, `nns2`, `nns3`, ... .  The IP for each is 10.0.0.1, 10.0.0.4, etc, respectively.  The default number of namespaces created is 30.  The maximum is 84, which could be increased by changing the netmask.  To uninstall, type `sudo ./nns_setup.py teardown` or reboot.
 
 You can check that your network namespaces and devices are installed by typing:
 
@@ -16,7 +16,7 @@ Here is a simplified drawing of four network namespaces and their associated por
 
 ![nns with 4 Wifi](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/nns_simple4.png)
 
-As is, these ports are not connected to anything.  The ns-3 Wifi program connects these ports based on your Wifi configuration.
+As is, these ports are not connected to anything.  The ns-3 program connects these ports by attaching to the network Tap devices.
 
 # Technical Details
 ## nns and Network Setup
