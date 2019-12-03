@@ -9,7 +9,7 @@ Install the ns3_testbed repository which contains support scripts and code, see 
 ## Install Network Namespaces and the Network Topology
 Install the network namespaces and network topology allowing robot network connectivity to be simulated on one machine, see [[Installing Network Namespaces and Network Topology]].
 ## Install ns-3
-Download, customize, and build the ns-3 network simulator customized to indicate when ns-3 cannot keep up, see [[Installing Custom ns-3]].
+Download and build the ns-3 network simulator, see [[Installing ns-3]].
 
 ## Build the ns-3 Network Simulator programs
 Build the network simulator programs.  For example the `ns3_mobility` program flows Wifi traffic between robot nodes based on Wifi simulation parameters such as the specific Wifi protocol, the antenna strength, and the antenna mobility model.
