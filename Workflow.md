@@ -59,7 +59,7 @@ Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or ca
     cd ~/gits/ns3_testbed/py_plot
     ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
 
-See file https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/src/testbed_robot_callbacks.cpp tx and rx sections for details about network information used for plotting graph latency.
+See file https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/src/testbed_robot_callbacks.cpp tx and rx sections for details about the network metadata logs used for plotting graph latency.
 
 # Options
 ## Start Wireshark
