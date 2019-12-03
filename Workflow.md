@@ -42,27 +42,30 @@ Although not required, it may be useful to start Wireshark, if just to see the r
 
     sudo wireshark
 
-## Start the Testbed Monitor
-Start the testbed monitor GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed Monitor]]:
-
-    cd  ~/gits/ns3_testbed/testbed_monitor
-    ./testbed_monitor.py [-o <output file>]
-
 ## Start the ns-3 Wifi Simulator Program
-Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`[-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, consuming network bandwidth.
+Start the ns-3 Wifi simulator in its own command window.  Select the robot count (`[-c <count>]`) and range length (`[-l <length>]`).  Start only the number of robots you need.  Robots not participating in traffic but in range will receive traffic, which consumes network bandwidth.
 
     cd ~/gits/ns3_testbed/ns3_programs/build
     ./ns3_mobility [-c <count>] [-l <length>]
 
 ## Start the Robots
-The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Select to enable pipes (`[-p]`) and to use network namespaces (`[-n]`).  Select your robot count (`[-c <count>]`).  Select the CSV input file (`[-i <input setup file>]`.  If desired, stagger the start time of your robots (`[-s]`) at 88 ms intervals.  Do this in a separate command window:
+The testbed runner starts the robots, each in its own thread and in its own network namespace.  For example Robot `R1` starts in network namespace `nn1`.  Start the robots from root since root permission is required for assigning network namespaces.  Options are verbose mode (`[-v]`), to enable pipes (`[-p]`), to use network namespaces (`[-n]`), to select your robot count (`[-c <count>]`), to select the CSV input file (`[-i <input setup file>]`, and to stagger the start time of your robots (`[-s]`), which will stagger the start times at 88 ms intervals.  If using verbose mode, you may wish to direct output to a file.  Do this in a separate command window.
+
+For example to run 5 nodes in their own network namespace in verbose mode for scenario `example_keep_last_5.csv`, directing output to file `example_out` for post processing by the `plot_analytics.py` tool, type:
 
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
-    ./testbed_runner [-p] [-n] [-c <count>] [-i <input setup CSV file>] [-s]
+    ./testbed_runner -n -v -c 5 -i example_keep_last_5.csv > example_out
 
 ## Plot Results
 Graph the latency from data captured in the output file by the Testbed GUI by running the `plot_latency.py` program.  Specify the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w]`), and the name of the graph (`<dataset name>`):
 
     cd ~/gits/ns3_testbed/py_plot
     ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w] <dataset name>
+
+# Options
+## Start the Testbed Monitor
+A testbed monitor GUI is available for showing a table of network flows in real time.  It requires that the `testbed_runner` program be running in pipe (`-p`) mode in order to receive information about network flows.  Start the testbed monitor GUI in its own command window, selecting the filename to output to (`[-o <output file>]`), see [[Running the Testbed Monitor]]:
+
+    cd  ~/gits/ns3_testbed/testbed_monitor
+    ./testbed_monitor.py [-o <output file>]
