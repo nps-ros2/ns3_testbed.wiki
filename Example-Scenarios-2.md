@@ -1,9 +1,9 @@
 See [[Workflow]] for setup.
 
-**NOTE: This is a preliminary DRAFT.  Graphs look wrong.  Math needs evaluated.**
+**NOTE: This is a preliminary DRAFT.  Graphs look wrong.  Math needs evaluated.  802.11 MAC traffic needs evaluated.**
 
 # Sensor QoS
-This example models four robots talking to one robot using Sensor QoS, as follows:
+This example models one robot talking to four robots using Sensor QoS, as follows:
 
 ![1 talking to 4](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/1_4.png)
 
