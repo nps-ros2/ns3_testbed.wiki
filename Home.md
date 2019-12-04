@@ -23,11 +23,11 @@ Developers that have RSA keys installed may prefer to clone using `git clone git
 Install ROS2, ns-3, network namespaces, and network ports, see [[Workflow]].
 
 # Overview
-Testbed modules consist of the robot swarm (light green) and the ns-3 Wifi network simulation (light yellow):
+Testbed modules allow us to perform network analysis on a variety of robot swarms using one computer.  The testbed consists of the robot swarm (light green) and the ns-3 Wifi network simulation (light yellow):
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/log_overview.png)
 
-Usage:
+Here are the steps for using this testbed:
 
 * Run the testbed runner program to launch the robot swarm.  Robots in this swarm transmit and receive network data and write network flow information to the network flow log.
 * Run the ns-3 Wifi simulator program to flow Wifi network traffic between ROS2 nodes using your Wifi network configuration and antenna mobility model.
