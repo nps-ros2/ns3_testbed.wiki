@@ -75,3 +75,8 @@ Setup for nns2:
     ip link set wifi_tap2 up
     ip link set wifi_tap2 master wifi_br2
 
+## Examine network setup
+See local network devices and devices on network namespace `nns1`:
+
+    ip a
+    ip netns exec nns1 ip a
