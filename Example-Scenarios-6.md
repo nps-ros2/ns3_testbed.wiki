@@ -30,3 +30,19 @@ start robots with one talker and four listeners:
     sudo /bin/bash
     cd ~/gits/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
     ./testbed_runner -c 5 -i example_keep_last_5.csv -n -v
+
+Start Wireshark for performing packet analysis on pcap files created by ns-3 by running `ns3_mobility`:
+
+    wireshark
+
+Look at one of the generated pcap files, for example `~/gits/ns3_testbed/ns3_programs/build/ns3_mobility_capture-0-0.pcap`.  Do this in Wireshark using menu File | Open.  Scroll down to pass DDS and ad hoc setup.  Here we see the expected transmits consisting of 4 messages by 8 repeats each.  Increasing packet size does not cause ack to show up.  Increasing packet size to 10,000 bytes causes packet fragmentation, multiple re-sends on each fragment, no ack.
+
+Set up with 6 Tap devices:
+
+    sudo ./nns_setup.py setup -c 6
+
+Now acks work fine.  Increasing packet size to 10,000 bytes fragments as expected, ack works fine.
+
+Running 6 Tap devices, 6 robots has ack on first four, missing ack on fifth.  Same with 7 and 8 Tap devices.
+
+
