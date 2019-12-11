@@ -1,18 +1,20 @@
-Here we examine:
+Here we examine conditions that cause ACK failure.  Examination includes:
 
-* Configurations that cause 802.11 ack to fail: size of packet, number of Tap devices.
-* Operational scenarios, e.g. telemetry and video data.
-* Operating at simtime where simtime is slower than wall time.  This may need subscriptions to wait on simtime before transmitting periodic messages.
+* Increasing the number of Network devices.
+* Increasing the size of the network.
+* Adding ns-3 packet captures.
+* Adding ns-3 Wifi diagnostic logging.
 
-# ACK Failure
-ACK fails when there are more than 5 nodes.  ACK has been observed to work for a while then fail when there are 4 nodes.
+Findings:
 
-Using 4 nodes, simtime, I was able to start a run that provided one ACK and missed the other three.  From there, I was able to leave the DDS side running, quickly stop ns-3, recompile to generate full Wifi diagnostics, then re-start ns-3 to capture network traffic and Wifi diagnostics.
+* Maximum stable network size is 3 or 4 nodes.
+* Adding ns-3 diagnostics degrades performance.
+* Removing and adding network devices without rebooting degrades performance.
+* ns-3 pcap reveals 802.11 MAC packets.  ns-3 Wifi logs create thousands of entries and they map closely to ns-3 Wifi code.
+* As node size increases to 5 or 6, DDS setup time takes several minutes.  Setup time increases when adding ns-3 diagnostics.
+* There is no difference in performance between running in wall-time mode and sim-time mode.
 
-Comments about using 4 nodes:
-
-* When ns-3 prints Wifi diagnostics, performance degrades.
-
+# Example Setup
 Here are setup steps:
 
     cd ~/gits/ns3_testbed/scripts/
