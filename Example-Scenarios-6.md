@@ -4,8 +4,16 @@ Here we examine:
 * Operational scenarios, e.g. telemetry and video data.
 * Operating at simtime where simtime is slower than wall time.  This may need subscriptions to wait on simtime before transmitting periodic messages.
 
-# Examination of ACK
-Start with 5 Tap devices:
+# ACK Failure
+ACK fails when there are more than 5 nodes.  ACK has been observed to work for a while then fail when there are 4 nodes.
+
+Using 4 nodes, simtime, I was able to start a run that provided one ACK and missed the other three.  From there, I was able to leave the DDS side running, quickly stop ns-3, recompile to generate full Wifi diagnostics, then re-start ns-3 to capture network traffic and Wifi diagnostics.
+
+Comments about using 4 nodes:
+
+* When ns-3 prints Wifi diagnostics, performance degrades.
+
+Here are setup steps:
 
     cd ~/gits/ns3_testbed/scripts/
     sudo ./nns_setup.py setup -c 5
@@ -45,4 +53,5 @@ Now acks work fine.  Increasing packet size to 10,000 bytes fragments as expecte
 
 Running 6 Tap devices, 6 robots has ack on first four, missing ack on fifth.  Same with 7 and 8 Tap devices.
 
+Deleting and then reinstalling Tap devices produces a different setup because device indexes are not re-used.  Reboot is required to recreate initial conditions.
 
