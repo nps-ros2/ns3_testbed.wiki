@@ -1,4 +1,4 @@
-Here we examine conditions that cause ACK failure.  Examination includes:
+In [[Example Scenarios 5]] we found that ns-3 is failing to send ACK signals.  Here we examine conditions that cause ACK failure.  Examination includes:
 
 * Increasing the number of Network devices.
 * Increasing the size of the network.
@@ -10,9 +10,9 @@ Findings:
 * Maximum stable network size is 3 or 4 nodes.
 * Adding ns-3 diagnostics degrades performance.
 * Removing and adding network devices without rebooting degrades performance.
-* ns-3 pcap reveals 802.11 MAC packets.  ns-3 Wifi logs create thousands of entries and they map closely to ns-3 Wifi code.
+* ns-3 diagnostics are available.  ns-3 pcap reveals 802.11 MAC packets.  ns-3 Wifi logs create thousands of entries that map closely to ns-3 Wifi code.
 * As node size increases to 5 or 6, DDS setup time takes several minutes.  Setup time increases when adding ns-3 diagnostics.
-* There is no difference in performance between running in wall-time mode and sim-time mode.
+* There is no difference in performance between running ns-3 in wall-time mode and sim-time mode.
 
 # Example Setup
 Here are setup steps:
