@@ -2,7 +2,7 @@ Define the communication flows for your robot scenario using a spreadsheet, then
 
 The spreadsheet defines *publications* and *subscriptions* for various nodes along with their transmission rate, size, and QoS settings.
 
-Here is the `demo1.csv` file exported from the demo spreadsheet:
+Here is the `example1.csv` file exported from the demo spreadsheet:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
