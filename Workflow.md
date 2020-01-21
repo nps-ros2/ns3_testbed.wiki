@@ -56,8 +56,8 @@ For example to run 5 nodes in their own network namespace in verbose mode for sc
 ## Plot Results
 Graph latency (captured by running `testbed_runner` in verbose mode (`-v`) or captured by the testbed GUI) by running the `plot_latency.py` program.  Specify the input data file (`[-i <input file>]`, the maximum latency value for the graph (`[-m <max latency in ms>]`), whether to write output to PDF (`[-w <filename prefix>]`), and the name of the graph (`<dataset name>`):
 
-    cd ~/gits/ns3_testbed/py_plot
-    ./plot_latency.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
+    cd ~/gits/ns3_testbed/testbed_monitor
+    ./plot_analytics.py <input file> <dataset name> [-m <max latency>] [-b <bar period>] [-w <filename prefix>] <dataset name>
 
 See file https://github.com/nps-ros2/ns3_testbed/blob/master/cpp_testbed_runner/src/testbed_robot_callbacks.cpp tx and rx sections for details about the network metadata logs used for plotting graph latency.
 
