@@ -415,3 +415,30 @@ Create `wpa_supplicant.conf` configuration file:
 Run `wpa_supplicant` from nns:
 
     wpa_supplicant -i <veth1> -c <nns_specific_wpa_supplicant.conf
+
+# Simulating Wifi Traffic
+Here we examine network traffic flows where traffic is generated in ns-3 and network flows stay within the ns-3 environment.  Traffic does not flow through Tap devices to network ports outside ns-3.
+
+ns-3 provides about 40 Wireless configuration examples in `~/repos/ns-allinone-3.30.1/ns-3.30.1/examples`.  ns-3 also provides seven turorials.  Examples include `wifi-simple-adhoc.cc` which uses 80211b and takes input parameters including the physical layer mode, the signal strength, packet size, number of packets, and packet transmit interval.  Tutorials include `third.cc` which builds a network that includes Wifi Infrastructure nodes.
+
+Using ns-3's examples we can experiment with ad-hoc and infrastructure modes.  They output to a pcap file for each node.
+
+We could copy work "Implementation and Validation of an IEEE 802.11 ah Module for ns-3" to see if we get their results, but I discourage this.  We would need to work with a branch of ns-3 such as https://github.com/duraraxbaccano/802.11ah-ns3 which came from ns-3 v3.23 (we are using ns-3 v3.31).
+
+Instead, I recommend that we use 802.11n which is integrated into ns-3 along with settings identified in Thesis "Mapping ad hoc communications network of a large number fixed-wing UAV swarm" by Alexis Pospischil, https://apps.dtic.mil/dtic/tr/fulltext/u2/1045965.pdfhttps://gitlab.nps.edu, discussed at https://gitlab.nps.edu/ros2/ros2_cybersecurity_group/-/wikis/Large-Swarm.
+
+Although 802.11ah may offer more range, we use 802.11n because this is a more common protocol and it reflects Alexis' UAV swarm.
+
+# ns-3 Sockets
+Rather than connecting ns-3 Node objects to Tap devices, we install `ns3::InternetStackHelper` and `ns3::Ipv4AddressHelper`, and create an `ns3::Ipv4InterfaceContainer`.  Unless we need to capture data for the application to consume, we do not need to create source and sink `ns3::Socket` objects.  Interval-based transmit is performed using `ns3::Simulator::ScheduleWithContext` which generates UDP traffic at assigned nodes.  Packets are picked up at receiving nodes that are assigned to sockets for callback.
+
+## Prototype
+Goal: have ns-3 simulate the ad hoc Wifi network defined in the Thesis.
+
+Steps:
+
+* Build ns-3's ad hoc Wifi example.
+* Add multiple nodes and have them broadcast (not point-to-point) to other nodes.
+* Create 51 nodes and have them broadcast messages at periodicity per Thesis.
+* Consider staggering transmit times to avoid packet collisions.  Current performance is unrealistic.
+* Fix mobility model and antenna strength.
