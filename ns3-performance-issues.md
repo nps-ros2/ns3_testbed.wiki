@@ -55,7 +55,7 @@ We examine performance using these approaches:
 
 Here we see the impact of starting ten nodes, and we see that CPU and network loads become reasonable after about 45 seconds:
 
-![10_1_per_sec](uploads/8aac8f1ae9d11ce36b38e029aa1acbcf/10_1_per_sec.png)
+![10_1_per_sec](screenshots/10_1_per_sec.png)
 
 * The CPU history shows that it takes 45 seconds for the network to stabilize.
 * The network traffic shows no traffic before the nodes start, excessive traffic for 45 seconds, then stable traffic after that.
@@ -159,11 +159,11 @@ Summary: ns-3 spends time fussing with events, intervals, and `ns3::Time`.
 ## Wireshark
 The graph below shows an even network load on all 10 networks and shows that it takes approximately 45 seconds to stabilize:
 
-![wireshark_10_1_sec](uploads/3200f2eec176df9d154268d3b298b277/wireshark_10_1_sec.png)
+![wireshark_10_1_sec](screenshots/wireshark_10_1_sec.png)
 
 A packet capture of nns2 across this interval captures about 2.5MB in 7,548 packets:
 
-![wireshark_10_protocol_stats](uploads/0f15d1712fa31b5df1cb77027b60d587/wireshark_10_protocol_stats.png)
+![wireshark_10_protocol_stats](screenshots/wireshark_10_protocol_stats.png)
 
 Of this:
 
@@ -173,11 +173,11 @@ Of this:
 
 This table shows that there were 163.4 packets per second over 46.193 seconds and packets averaged 341 bytes each:
 
-![10_basic_properties](uploads/62ba2a3dae71641d8b6cba1ccf771ed3/10_basic_properties.png)
+![10_basic_properties](screenshots/10_basic_properties.png)
 
 This table shows UDP packet statistics for each of the ten robots:
 
-![wireshark_10_ports](uploads/0985b20a10e3c328d259d6c3917d845f/wireshark_10_ports.png)
+![wireshark_10_ports](screenshots/wireshark_10_ports.png)
 
 Notes:
 
@@ -186,7 +186,7 @@ Notes:
 
 This table shows packets per second:
 
-![wireshark_10_ppsec](uploads/caf1c6648c84cf7aa43628f70a63cdca/wireshark_10_ppsec.png)
+![wireshark_10_ppsec](screenshots/wireshark_10_ppsec.png)
 
 There are around 200 packets per second until the system stabilizes at about 40 packets per second.  40pps makes sense: 10 robots * 2 packets/sec * 2 for ack = 40pps.
 
@@ -199,15 +199,15 @@ By having nine robots transmit only once to the GS:
 
 Here is the packet distribution:
 
-![wireshark_2_50_udp](uploads/e06a0302b1f6104d7989bad31127f2ae/wireshark_2_50_udp.png)
+![wireshark_2_50_udp](screenshots/wireshark_2_50_udp.png)
 
 This IO graph shows packet load then no packet traffic after 22 seconds:
 
-![wireshark_2_50_io](uploads/775bc1a767885124a2872f067eec8dbe/wireshark_2_50_io.png)
+![wireshark_2_50_io](screenshots/wireshark_2_50_io.png)
 
 No robot subscription data makes it to the GS.  Network traffic is primarily DDS and ARP overhead:
 
-![wireshark_2_50_protocol_stats](uploads/03e73c4525ceafe9fe1d11f843f87f0c/wireshark_2_50_protocol_stats.png)
+![wireshark_2_50_protocol_stats](screenshots/wireshark_2_50_protocol_stats.png)
 
 # Further study
 We have two goals:
