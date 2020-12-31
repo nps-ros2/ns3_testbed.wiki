@@ -1,7 +1,4 @@
-This demo shows setup and operations for performing network analysis using the NPS-ROS2 ns-3 testbed.
-
 # Setup
-
 ## Install the ROS2 Environment
 Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
 ## Install the ns3_testbed repository
