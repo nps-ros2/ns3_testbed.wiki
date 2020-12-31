@@ -1,10 +1,10 @@
+# Stagger initialization
 We have two goals:
 
 1) Reduce initialization overload: start robots at intervals instead of all at once.
 1) Determine whether ns-3 can keep up once the ad hoc infrastructure is established and stable.
 
-# Change Code
-## Reduce Initialization Overload
+## Stagger start times
 
 * Change `src/testbed_runner.cpp` to sleep after starting each robot thread, ref. https://stackoverflow.com/questions/4184468/sleep-for-milliseconds.
 * Rebuild:
@@ -21,7 +21,7 @@ Here we change ns-3's fail code to instead print a warning.  Ref. https://github
       cd ~/repos/ns-3-allinone/ns-3.29
       ./waf build
 
-# Run
+## Run
 
 * Start ns-3
 
@@ -41,7 +41,7 @@ Here we change ns-3's fail code to instead print a warning.  Ref. https://github
       cd ~/gits/ns3_gazebo/ns3_testbed/csv_setup
       ros2 run cpp_testbed_runner testbed_runner -c 10 -s ex1sec.csv -n -p
 
-# Results
+## Results
 
 * Robots initialize at 1 second intervals.
 * ns-3 prints a warning when ns-3 cannot keep up, but does not warn faster than 10Hz.
@@ -50,5 +50,5 @@ Here we change ns-3's fail code to instead print a warning.  Ref. https://github
 * It takes perhaps 80 seconds for traffic to stabilize.
 * Usually ns-3 keeps up within 100ms but occasionally gets momentarily behind.
 
-# Todo
+## Todo
 * ns-3 prints coordinates to stdout using multiple `<<` calls.  This should be optimized to make just one `<<` call.  Then remeasure.
