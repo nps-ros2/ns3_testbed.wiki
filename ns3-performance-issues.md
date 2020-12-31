@@ -429,7 +429,7 @@ Instead, I recommend that we use 802.11n which is integrated into ns-3 along wit
 
 Although 802.11ah may offer more range, we use 802.11n because this is a more common protocol and it reflects Alexis' UAV swarm.
 
-# ns-3 Sockets
+## ns-3 Sockets
 Rather than connecting ns-3 Node objects to Tap devices, we install `ns3::InternetStackHelper` and `ns3::Ipv4AddressHelper`, and create an `ns3::Ipv4InterfaceContainer`.  Unless we need to capture data for the application to consume, we do not need to create source and sink `ns3::Socket` objects.  Interval-based transmit is performed using `ns3::Simulator::ScheduleWithContext` which generates UDP traffic at assigned nodes.  Packets are picked up at receiving nodes that are assigned to sockets for callback.
 
 ## Prototype
