@@ -2,7 +2,14 @@
 ## Install the ROS2 Environment
 Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
 ## Install the ns3_testbed repository
-Install the ns3_testbed repository which contains support scripts and code, see Download in [[Home]].
+Install the ns3_testbed repository which contains support scripts and code.  For consistency with documentation, we suggest cloning under `~/gits`:
+
+    mkdir ~/gits
+    cd gits
+    git clone https://github.com/nps-ros2/ns3_testbed.git
+
+Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:nps-ros2/ns3_testbed.git`.
+
 ## Install Network Namespaces and the Network Topology
 Install the network namespaces and network topology allowing robot network connectivity to be simulated on one machine, see [[Installing Network Namespaces and Network Topology]].
 ## Install ns-3
