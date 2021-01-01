@@ -10,16 +10,9 @@ Follow these steps to model network flows in your robot scenario:
 See [[Example Scenarios 4]] and other Wiki pages for topics describing performance issues and design details.
 
 # Overview
-Testbed modules allow us to perform network analysis on a variety of robot swarms using one computer.  The testbed consists of the robot swarm (light green) and the ns-3 Wifi network simulation (light yellow):
+The testbed modules allow us to perform network analysis on a variety of robot swarms using one computer.  The testbed consists of the robot swarm (light green) and the ns-3 Wifi network simulation (light yellow):
 
 ![Module overview](https://github.com/nps-ros2/ns3_testbed/blob/master/doc/drawings/log_overview.png)
-
-Here are the steps for using this testbed:
-
-* Run the testbed runner program to launch the robot swarm.  Robots in this swarm transmit and receive network data and write network flow information to the network flow log.
-* Run the ns-3 Wifi simulator program to flow Wifi network traffic between ROS2 nodes using your Wifi network configuration and antenna mobility model.
-* Perform QoS analysis to identify network latency and loss.
-* Perform packet analysis to observe actual network packet flows.
 
 The testbed runner and the Wifi simulator programs use configuration parameters to define the robot scenario and the Wifi configuration:
 
