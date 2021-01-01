@@ -2,23 +2,12 @@ This repository provides a testbed simulation infrastructure for examining netwo
 
 Follow these steps to model network flows in your robot scenario:
 
+1) [[Setup]].
 1) Define your network traffic by defining your publishers, subscribers, publisher frequency, QoS and Security policies, see [[Designing your Robot Scenario]].
 1) Define Wifi attributes such as the Wifi protocol, the robot mobility range, and antenna strength, see [[Configuring ns 3 Behavior]].
 1) Run your scenario on the testbed, observing network latency and loss rates, see [[Example Scenarios]].
 
-See [[Example Scenarios 4]] and other Wiki pages for topics describing issues and other details about using ns-3.
-
-# Download
-For consistency with documentation, we suggest cloning under `~/gits`:
-
-    mkdir ~/gits
-    cd gits
-    git clone https://github.com/nps-ros2/ns3_testbed.git
-
-Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:nps-ros2/ns3_testbed.git`.
-
-# Setup
-Install ROS2, ns-3, network namespaces, and network ports, see [[Workflow]].
+See [[Example Scenarios 4]] and other Wiki pages for topics describing performance issues and design details.
 
 # Overview
 Testbed modules allow us to perform network analysis on a variety of robot swarms using one computer.  The testbed consists of the robot swarm (light green) and the ns-3 Wifi network simulation (light yellow):
