@@ -1,4 +1,4 @@
-See [[Workflow]] for details on setting up and running these examples.
+See [[Setup]] for details on setting up and running these examples.
 
 # R1 to R2
 This example shows latency over about 15 minutes for 500 byte traffic from R1 to R2 transmitted at 10 Hz.
