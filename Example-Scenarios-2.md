@@ -1,4 +1,4 @@
-See [[Workflow]] for setup.
+See [[Setup]] for setup.
 
 **NOTE: This is a preliminary DRAFT.  Graphs look wrong.  Math needs evaluated.  802.11 MAC traffic needs evaluated.**
 
